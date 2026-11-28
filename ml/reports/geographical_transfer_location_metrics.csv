@@ -1,0 +1,136 @@
+location,feature_configuration,model,validation_records,positive_cases,average_precision,roc_auc
+Amaravati,Weather only,Month climatology,730,0,,
+Amaravati,Weather only,Logistic Regression,730,0,,
+Amaravati,Weather only,XGBoost,730,0,,
+Amaravati,Weather + geography,Month climatology,730,0,,
+Amaravati,Weather + geography,Logistic Regression,730,0,,
+Amaravati,Weather + geography,XGBoost,730,0,,
+Amaravati,Weather + geography interactions,Month climatology,730,0,,
+Amaravati,Weather + geography interactions,Logistic Regression,730,0,,
+Amaravati,Weather + geography interactions,XGBoost,730,0,,
+Anantapur,Weather only,Month climatology,730,0,,
+Anantapur,Weather only,Logistic Regression,730,0,,
+Anantapur,Weather only,XGBoost,730,0,,
+Anantapur,Weather + geography,Month climatology,730,0,,
+Anantapur,Weather + geography,Logistic Regression,730,0,,
+Anantapur,Weather + geography,XGBoost,730,0,,
+Anantapur,Weather + geography interactions,Month climatology,730,0,,
+Anantapur,Weather + geography interactions,Logistic Regression,730,0,,
+Anantapur,Weather + geography interactions,XGBoost,730,0,,
+Eluru,Weather only,Month climatology,730,2,0.004672897196261682,0.45604395604395603
+Eluru,Weather only,Logistic Regression,730,2,0.21428571428571427,0.985576923076923
+Eluru,Weather only,XGBoost,730,2,0.01636100386100386,0.7967032967032966
+Eluru,Weather + geography,Month climatology,730,2,0.004672897196261682,0.45604395604395603
+Eluru,Weather + geography,Logistic Regression,730,2,0.11274509803921567,0.9745879120879122
+Eluru,Weather + geography,XGBoost,730,2,0.008850210192492072,0.7348901098901099
+Eluru,Weather + geography interactions,Month climatology,730,2,0.004672897196261682,0.45604395604395603
+Eluru,Weather + geography interactions,Logistic Regression,730,2,0.11274509803921567,0.9745879120879122
+Eluru,Weather + geography interactions,XGBoost,730,2,0.010432330827067668,0.7451923076923076
+Guntur,Weather only,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Guntur,Weather only,Logistic Regression,730,1,0.012048192771084338,0.887517146776406
+Guntur,Weather only,XGBoost,730,1,0.0136986301369863,0.9012345679012346
+Guntur,Weather + geography,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Guntur,Weather + geography,Logistic Regression,730,1,0.013513513513513514,0.8998628257887518
+Guntur,Weather + geography,XGBoost,730,1,0.011111111111111112,0.877914951989026
+Guntur,Weather + geography interactions,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Guntur,Weather + geography interactions,Logistic Regression,730,1,0.0136986301369863,0.9012345679012346
+Guntur,Weather + geography interactions,XGBoost,730,1,0.01639344262295082,0.9176954732510288
+Kadapa,Weather only,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Kadapa,Weather only,Logistic Regression,730,1,0.04,0.9670781893004116
+Kadapa,Weather only,XGBoost,730,1,0.00558659217877095,0.7558299039780522
+Kadapa,Weather + geography,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Kadapa,Weather + geography,Logistic Regression,730,1,0.03125,0.9574759945130316
+Kadapa,Weather + geography,XGBoost,730,1,0.0035335689045936395,0.6131687242798354
+Kadapa,Weather + geography interactions,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Kadapa,Weather + geography interactions,Logistic Regression,730,1,0.03125,0.9574759945130316
+Kadapa,Weather + geography interactions,XGBoost,730,1,0.00423728813559322,0.6776406035665294
+Kakinada,Weather only,Month climatology,730,2,0.003209040625596033,0.43475274725274726
+Kakinada,Weather only,Logistic Regression,730,2,0.055322128851540614,0.9574175824175825
+Kakinada,Weather only,XGBoost,730,2,0.008683420855213803,0.7692307692307692
+Kakinada,Weather + geography,Month climatology,730,2,0.003209040625596033,0.43475274725274726
+Kakinada,Weather + geography,Logistic Regression,730,2,0.0374331550802139,0.9402472527472527
+Kakinada,Weather + geography,XGBoost,730,2,0.008926222422670726,0.7767857142857143
+Kakinada,Weather + geography interactions,Month climatology,730,2,0.003209040625596033,0.43475274725274726
+Kakinada,Weather + geography interactions,Logistic Regression,730,2,0.03896103896103896,0.9423076923076923
+Kakinada,Weather + geography interactions,XGBoost,730,2,0.01127508854781582,0.8228021978021978
+Kurnool,Weather only,Month climatology,730,0,,
+Kurnool,Weather only,Logistic Regression,730,0,,
+Kurnool,Weather only,XGBoost,730,0,,
+Kurnool,Weather + geography,Month climatology,730,0,,
+Kurnool,Weather + geography,Logistic Regression,730,0,,
+Kurnool,Weather + geography,XGBoost,730,0,,
+Kurnool,Weather + geography interactions,Month climatology,730,0,,
+Kurnool,Weather + geography interactions,Logistic Regression,730,0,,
+Kurnool,Weather + geography interactions,XGBoost,730,0,,
+Machilipatnam,Weather only,Month climatology,730,1,0.008333333333333333,0.8772290809327846
+Machilipatnam,Weather only,Logistic Regression,730,1,0.007633587786259542,0.821673525377229
+Machilipatnam,Weather only,XGBoost,730,1,0.00558659217877095,0.7558299039780522
+Machilipatnam,Weather + geography,Month climatology,730,1,0.008333333333333333,0.8772290809327846
+Machilipatnam,Weather + geography,Logistic Regression,730,1,0.007874015748031496,0.8271604938271605
+Machilipatnam,Weather + geography,XGBoost,730,1,0.0058823529411764705,0.7681755829903978
+Machilipatnam,Weather + geography interactions,Month climatology,730,1,0.008333333333333333,0.8772290809327846
+Machilipatnam,Weather + geography interactions,Logistic Regression,730,1,0.0078125,0.8257887517146776
+Machilipatnam,Weather + geography interactions,XGBoost,730,1,0.006711409395973154,0.7969821673525377
+Nellore,Weather only,Month climatology,730,4,0.009893036161833155,0.5823002754820936
+Nellore,Weather only,Logistic Regression,730,4,0.06668532085198751,0.7930440771349863
+Nellore,Weather only,XGBoost,730,4,0.008860406323417752,0.5971074380165289
+Nellore,Weather + geography,Month climatology,730,4,0.009893036161833155,0.5823002754820936
+Nellore,Weather + geography,Logistic Regression,730,4,0.03074078896646163,0.7672176308539945
+Nellore,Weather + geography,XGBoost,730,4,0.00824645347212056,0.5416666666666667
+Nellore,Weather + geography interactions,Month climatology,730,4,0.009893036161833155,0.5823002754820936
+Nellore,Weather + geography interactions,Logistic Regression,730,4,0.030940155457479742,0.7668732782369145
+Nellore,Weather + geography interactions,XGBoost,730,4,0.009441652875951709,0.5633608815426998
+Ongole,Weather only,Month climatology,730,3,0.00544775287164046,0.4977074736359468
+Ongole,Weather only,Logistic Regression,730,3,0.01927670257342798,0.7579092159559835
+Ongole,Weather only,XGBoost,730,3,0.017396481857227915,0.7368179734066942
+Ongole,Weather + geography,Month climatology,730,3,0.00544775287164046,0.4977074736359468
+Ongole,Weather + geography,Logistic Regression,730,3,0.013047612556915358,0.7060981201283814
+Ongole,Weather + geography,XGBoost,730,3,0.012956071435603598,0.6973865199449794
+Ongole,Weather + geography interactions,Month climatology,730,3,0.00544775287164046,0.4977074736359468
+Ongole,Weather + geography interactions,Logistic Regression,730,3,0.013637239119037836,0.7111416781292985
+Ongole,Weather + geography interactions,XGBoost,730,3,0.013386879707602842,0.686382393397524
+Rajamahendravaram,Weather only,Month climatology,730,3,0.0051560811240384,0.4275561668959193
+Rajamahendravaram,Weather only,Logistic Regression,730,3,0.01616822717546792,0.8184319119669876
+Rajamahendravaram,Weather only,XGBoost,730,3,0.01036124229956829,0.7482806052269599
+Rajamahendravaram,Weather + geography,Month climatology,730,3,0.0051560811240384,0.4275561668959193
+Rajamahendravaram,Weather + geography,Logistic Regression,730,3,0.01121007581681739,0.7537826685006878
+Rajamahendravaram,Weather + geography,XGBoost,730,3,0.00945929175638781,0.7116001834021092
+Rajamahendravaram,Weather + geography interactions,Month climatology,730,3,0.0051560811240384,0.4275561668959193
+Rajamahendravaram,Weather + geography interactions,Logistic Regression,730,3,0.011276398252446158,0.754699679046309
+Rajamahendravaram,Weather + geography interactions,XGBoost,730,3,0.009833307609198951,0.71939477303989
+Srikakulam,Weather only,Month climatology,730,3,0.005979435847675468,0.5412654745529574
+Srikakulam,Weather only,Logistic Regression,730,3,0.005888524385383641,0.5433287482806052
+Srikakulam,Weather only,XGBoost,730,3,0.018710120587916074,0.6776707932141219
+Srikakulam,Weather + geography,Month climatology,730,3,0.005979435847675468,0.5412654745529574
+Srikakulam,Weather + geography,Logistic Regression,730,3,0.005489841923535039,0.51077487391105
+Srikakulam,Weather + geography,XGBoost,730,3,0.02337389778265628,0.6808803301237965
+Srikakulam,Weather + geography interactions,Month climatology,730,3,0.005979435847675468,0.5412654745529574
+Srikakulam,Weather + geography interactions,Logistic Regression,730,3,0.005453551256509818,0.5066483264557542
+Srikakulam,Weather + geography interactions,XGBoost,730,3,0.024020157850809513,0.6506189821182944
+Tirupati,Weather only,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Tirupati,Weather only,Logistic Regression,730,1,0.018518518518518517,0.9272976680384087
+Tirupati,Weather only,XGBoost,730,1,0.003787878787878788,0.6392318244170097
+Tirupati,Weather + geography,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Tirupati,Weather + geography,Logistic Regression,730,1,0.012658227848101266,0.8930041152263375
+Tirupati,Weather + geography,XGBoost,730,1,0.0025188916876574307,0.45679012345679015
+Tirupati,Weather + geography interactions,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Tirupati,Weather + geography interactions,Logistic Regression,730,1,0.013888888888888888,0.9026063100137174
+Tirupati,Weather + geography interactions,XGBoost,730,1,0.002183406113537118,0.3731138545953361
+Visakhapatnam,Weather only,Month climatology,730,3,0.0051781238811314,0.4986244841815681
+Visakhapatnam,Weather only,Logistic Regression,730,3,0.01146154546755663,0.729481889041724
+Visakhapatnam,Weather only,XGBoost,730,3,0.013031674208144797,0.7138927097661623
+Visakhapatnam,Weather + geography,Month climatology,730,3,0.0051781238811314,0.4986244841815681
+Visakhapatnam,Weather + geography,Logistic Regression,730,3,0.011193610023734323,0.7253553415864282
+Visakhapatnam,Weather + geography,XGBoost,730,3,0.012260814416967032,0.734525447042641
+Visakhapatnam,Weather + geography interactions,Month climatology,730,3,0.0051781238811314,0.4986244841815681
+Visakhapatnam,Weather + geography interactions,Logistic Regression,730,3,0.011175572543413857,0.7226043099495644
+Visakhapatnam,Weather + geography interactions,XGBoost,730,3,0.013254888921727994,0.7354424575882622
+Vizianagaram,Weather only,Month climatology,730,0,,
+Vizianagaram,Weather only,Logistic Regression,730,0,,
+Vizianagaram,Weather only,XGBoost,730,0,,
+Vizianagaram,Weather + geography,Month climatology,730,0,,
+Vizianagaram,Weather + geography,Logistic Regression,730,0,,
+Vizianagaram,Weather + geography,XGBoost,730,0,,
+Vizianagaram,Weather + geography interactions,Month climatology,730,0,,
+Vizianagaram,Weather + geography interactions,Logistic Regression,730,0,,
+Vizianagaram,Weather + geography interactions,XGBoost,730,0,,

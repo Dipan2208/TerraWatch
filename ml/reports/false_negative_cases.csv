@@ -1,0 +1,4 @@
+time,target_date,location,target_heavy_rainfall,predicted_probability,predicted_class,result,target_month
+2023-12-04,2023-12-05,Kadapa,1,0.47550596251945315,0,False Negative,12
+2022-05-10,2022-05-11,Nellore,1,0.07330694996428469,0,False Negative,5
+2022-05-10,2022-05-11,Ongole,1,0.0624119744677908,0,False Negative,5

@@ -1,0 +1,193 @@
+level,block_length_days,configuration,model,metric,point_estimate,ci_lower,ci_upper,valid_samples,skipped_samples
+point,3,Weather only,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.00461415525114155,500,0
+point,3,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,3,Weather only,Month climatology,average_precision,0.002180464914935835,0.0007919613524930105,0.004772504099626376,500,0
+point,3,Weather only,Month climatology,roc_auc,0.4816797852217951,0.39578182653578575,0.6781711346306913,500,0
+point,3,Weather only,Logistic Regression,average_precision,0.012532712026114844,0.0013555004297685336,0.03415068262144823,500,0
+point,3,Weather only,Logistic Regression,roc_auc,0.8280210812130087,0.6270753108800057,0.8960220168486188,500,0
+point,3,Weather only,XGBoost,average_precision,0.004228585786640465,0.0012741056944286567,0.009585604953079608,500,0
+point,3,Weather only,XGBoost,roc_auc,0.7183171639514309,0.600060530934521,0.7955389872949521,500,0
+point,3,Weather + geography,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.00461415525114155,500,0
+point,3,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,3,Weather + geography,Month climatology,average_precision,0.002180464914935835,0.0007919613524930105,0.004772504099626376,500,0
+point,3,Weather + geography,Month climatology,roc_auc,0.4816797852217951,0.39578182653578575,0.6781711346306913,500,0
+point,3,Weather + geography,Logistic Regression,average_precision,0.006864831436028169,0.0012721511884104088,0.01706564318046056,500,0
+point,3,Weather + geography,Logistic Regression,roc_auc,0.8047394593934957,0.6594391322554561,0.8765182153037171,500,0
+point,3,Weather + geography,XGBoost,average_precision,0.004702184004340605,0.001717544787917249,0.012121580328265434,500,0
+point,3,Weather + geography,XGBoost,roc_auc,0.6994935627555068,0.5913263018808563,0.8144190135997964,500,0
+point,3,Weather + geography interactions,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.00461415525114155,500,0
+point,3,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,3,Weather + geography interactions,Month climatology,average_precision,0.002180464914935835,0.0007919613524930105,0.004772504099626376,500,0
+point,3,Weather + geography interactions,Month climatology,roc_auc,0.4816797852217951,0.39578182653578575,0.6781711346306913,500,0
+point,3,Weather + geography interactions,Logistic Regression,average_precision,0.006875577922303906,0.0012475302572045209,0.017177349161365253,500,0
+point,3,Weather + geography interactions,Logistic Regression,roc_auc,0.8022873573738484,0.651736444337812,0.8757761536680776,500,0
+point,3,Weather + geography interactions,XGBoost,average_precision,0.005056103286724649,0.0017665707150966048,0.012771231953798505,500,0
+point,3,Weather + geography interactions,XGBoost,roc_auc,0.7026168466654464,0.5809429471020395,0.8191748513429822,500,0
+point,7,Weather only,Constant prevalence,average_precision,0.002191780821917808,0.0004041095890410969,0.004474885844748858,498,2
+point,7,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,498,2
+point,7,Weather only,Month climatology,average_precision,0.002180464914935835,0.0007298974115065736,0.004642006186180818,498,2
+point,7,Weather only,Month climatology,roc_auc,0.4816797852217951,0.37149918051835734,0.6788263060578696,498,2
+point,7,Weather only,Logistic Regression,average_precision,0.012532712026114844,0.0007979089637680106,0.03297557716526677,498,2
+point,7,Weather only,Logistic Regression,roc_auc,0.8280210812130087,0.5766113370498994,0.9078118750380981,498,2
+point,7,Weather only,XGBoost,average_precision,0.004228585786640465,0.0009127532306492921,0.00946493025538748,498,2
+point,7,Weather only,XGBoost,roc_auc,0.7183171639514309,0.5460790668533512,0.8010071773904044,498,2
+point,7,Weather + geography,Constant prevalence,average_precision,0.002191780821917808,0.0004041095890410969,0.004474885844748858,498,2
+point,7,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,498,2
+point,7,Weather + geography,Month climatology,average_precision,0.002180464914935835,0.0007298974115065736,0.004642006186180818,498,2
+point,7,Weather + geography,Month climatology,roc_auc,0.4816797852217951,0.37149918051835734,0.6788263060578696,498,2
+point,7,Weather + geography,Logistic Regression,average_precision,0.006864831436028169,0.0009141089514071373,0.017626982185835614,498,2
+point,7,Weather + geography,Logistic Regression,roc_auc,0.8047394593934957,0.5889358775838707,0.8823293807778075,498,2
+point,7,Weather + geography,XGBoost,average_precision,0.004702184004340605,0.0010223215006780262,0.013164664680504229,498,2
+point,7,Weather + geography,XGBoost,roc_auc,0.6994935627555068,0.5587094984674094,0.8151450783302938,498,2
+point,7,Weather + geography interactions,Constant prevalence,average_precision,0.002191780821917808,0.0004041095890410969,0.004474885844748858,498,2
+point,7,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,498,2
+point,7,Weather + geography interactions,Month climatology,average_precision,0.002180464914935835,0.0007298974115065736,0.004642006186180818,498,2
+point,7,Weather + geography interactions,Month climatology,roc_auc,0.4816797852217951,0.37149918051835734,0.6788263060578696,498,2
+point,7,Weather + geography interactions,Logistic Regression,average_precision,0.006875577922303906,0.0008903055580683315,0.01782000006087484,498,2
+point,7,Weather + geography interactions,Logistic Regression,roc_auc,0.8022873573738484,0.5781269986295111,0.8823222895690562,498,2
+point,7,Weather + geography interactions,XGBoost,average_precision,0.005056103286724649,0.0010522689474461154,0.012643529521493642,498,2
+point,7,Weather + geography interactions,XGBoost,roc_auc,0.7026168466654464,0.5316382864180574,0.8195096537768287,498,2
+point,14,Weather only,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.0045662100456621,500,0
+point,14,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,14,Weather only,Month climatology,average_precision,0.002180464914935835,0.000842836546389607,0.004538363380353921,500,0
+point,14,Weather only,Month climatology,roc_auc,0.4816797852217951,0.36040403576607244,0.6514596184542604,500,0
+point,14,Weather only,Logistic Regression,average_precision,0.012532712026114844,0.0011094455606054264,0.03065333777170611,500,0
+point,14,Weather only,Logistic Regression,roc_auc,0.8280210812130087,0.6183642273710369,0.9088953237070216,500,0
+point,14,Weather only,XGBoost,average_precision,0.004228585786640465,0.0014072702132646078,0.009622637982930378,500,0
+point,14,Weather only,XGBoost,roc_auc,0.7183171639514309,0.5977569082574898,0.8138456622290802,500,0
+point,14,Weather + geography,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.0045662100456621,500,0
+point,14,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,14,Weather + geography,Month climatology,average_precision,0.002180464914935835,0.000842836546389607,0.004538363380353921,500,0
+point,14,Weather + geography,Month climatology,roc_auc,0.4816797852217951,0.36040403576607244,0.6514596184542604,500,0
+point,14,Weather + geography,Logistic Regression,average_precision,0.006864831436028169,0.0012029594752960232,0.017224340055707867,500,0
+point,14,Weather + geography,Logistic Regression,roc_auc,0.8047394593934957,0.6401994505171072,0.8876611935165942,500,0
+point,14,Weather + geography,XGBoost,average_precision,0.004702184004340605,0.0019794782514408957,0.012885488914230579,500,0
+point,14,Weather + geography,XGBoost,roc_auc,0.6994935627555068,0.5840817876860473,0.8278228630728136,500,0
+point,14,Weather + geography interactions,Constant prevalence,average_precision,0.002191780821917808,0.000547945205479452,0.0045662100456621,500,0
+point,14,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,14,Weather + geography interactions,Month climatology,average_precision,0.002180464914935835,0.000842836546389607,0.004538363380353921,500,0
+point,14,Weather + geography interactions,Month climatology,roc_auc,0.4816797852217951,0.36040403576607244,0.6514596184542604,500,0
+point,14,Weather + geography interactions,Logistic Regression,average_precision,0.006875577922303906,0.00116692394666234,0.017268287970972965,500,0
+point,14,Weather + geography interactions,Logistic Regression,roc_auc,0.8022873573738484,0.632135936646084,0.8868898144321861,500,0
+point,14,Weather + geography interactions,XGBoost,average_precision,0.005056103286724649,0.002058674537835348,0.013335855494127533,500,0
+point,14,Weather + geography interactions,XGBoost,roc_auc,0.7026168466654464,0.574432987498649,0.833870538781122,500,0
+point,30,Weather only,Constant prevalence,average_precision,0.002191780821917808,0.00045662100456621003,0.004840182648401826,500,0
+point,30,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,30,Weather only,Month climatology,average_precision,0.002180464914935835,0.0009139943797367723,0.004337440555965099,500,0
+point,30,Weather only,Month climatology,roc_auc,0.4816797852217951,0.30818743108515906,0.7047270483406198,500,0
+point,30,Weather only,Logistic Regression,average_precision,0.012532712026114844,0.0008955399685095441,0.026644294627095486,500,0
+point,30,Weather only,Logistic Regression,roc_auc,0.8280210812130087,0.5889496581128855,0.8987747571316734,500,0
+point,30,Weather only,XGBoost,average_precision,0.004228585786640465,0.0013185498799591164,0.009590128588361963,500,0
+point,30,Weather only,XGBoost,roc_auc,0.7183171639514309,0.5698021385487114,0.8080083247513623,500,0
+point,30,Weather + geography,Constant prevalence,average_precision,0.002191780821917808,0.00045662100456621003,0.004840182648401826,500,0
+point,30,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,30,Weather + geography,Month climatology,average_precision,0.002180464914935835,0.0009139943797367723,0.004337440555965099,500,0
+point,30,Weather + geography,Month climatology,roc_auc,0.4816797852217951,0.30818743108515906,0.7047270483406198,500,0
+point,30,Weather + geography,Logistic Regression,average_precision,0.006864831436028169,0.00107580325404431,0.016541979299072425,500,0
+point,30,Weather + geography,Logistic Regression,roc_auc,0.8047394593934957,0.6187654511368149,0.8814186089288019,500,0
+point,30,Weather + geography,XGBoost,average_precision,0.004702184004340605,0.001688934961207679,0.011824847773611794,500,0
+point,30,Weather + geography,XGBoost,roc_auc,0.6994935627555068,0.5793512596064825,0.8188909133765797,500,0
+point,30,Weather + geography interactions,Constant prevalence,average_precision,0.002191780821917808,0.00045662100456621003,0.004840182648401826,500,0
+point,30,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+point,30,Weather + geography interactions,Month climatology,average_precision,0.002180464914935835,0.0009139943797367723,0.004337440555965099,500,0
+point,30,Weather + geography interactions,Month climatology,roc_auc,0.4816797852217951,0.30818743108515906,0.7047270483406198,500,0
+point,30,Weather + geography interactions,Logistic Regression,average_precision,0.006875577922303906,0.0010332935349832058,0.016574806979251625,500,0
+point,30,Weather + geography interactions,Logistic Regression,roc_auc,0.8022873573738484,0.6099099995480161,0.8804939675281241,500,0
+point,30,Weather + geography interactions,XGBoost,average_precision,0.005056103286724649,0.0017422549266852075,0.012113435545784083,500,0
+point,30,Weather + geography interactions,XGBoost,roc_auc,0.7026168466654464,0.5646906206446392,0.8252144555630958,500,0
+daily,3,Weather only,Constant prevalence,average_precision,0.01643835616438356,0.006130136986301384,0.028116438356164352,500,0
+daily,3,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,3,Weather only,Month climatology,average_precision,0.01957279531790729,0.009268237307661565,0.03711404733024047,500,0
+daily,3,Weather only,Month climatology,roc_auc,0.5696378830083566,0.4600736574000911,0.7262521369196852,500,0
+daily,3,Weather only,Logistic Regression,average_precision,0.07507999240306597,0.02312546194052107,0.20110055719385084,500,0
+daily,3,Weather only,Logistic Regression,roc_auc,0.8375116063138347,0.6924734116022099,0.9239557996434761,500,0
+daily,3,Weather only,XGBoost,average_precision,0.05780606093357278,0.025434729127345207,0.11368205510200434,500,0
+daily,3,Weather only,XGBoost,roc_auc,0.8454038997214485,0.7674846665765174,0.906824056915061,500,0
+daily,3,Weather + geography,Constant prevalence,average_precision,0.01643835616438356,0.006130136986301384,0.028116438356164352,500,0
+daily,3,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,3,Weather + geography,Month climatology,average_precision,0.01957279531790729,0.009268237307661565,0.03711404733024047,500,0
+daily,3,Weather + geography,Month climatology,roc_auc,0.5696378830083566,0.4600736574000911,0.7262521369196852,500,0
+daily,3,Weather + geography,Logistic Regression,average_precision,0.02986688129218962,0.011410759784349274,0.06708021538240122,500,0
+daily,3,Weather + geography,Logistic Regression,roc_auc,0.6816388115134633,0.514048275862069,0.8004154377628488,500,0
+daily,3,Weather + geography,XGBoost,average_precision,0.05671212178999017,0.01899708893542777,0.146472061358812,500,0
+daily,3,Weather + geography,XGBoost,roc_auc,0.8266016713091922,0.730842768998514,0.8998488643841667,500,0
+daily,3,Weather + geography interactions,Constant prevalence,average_precision,0.01643835616438356,0.006130136986301384,0.028116438356164352,500,0
+daily,3,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,3,Weather + geography interactions,Month climatology,average_precision,0.01957279531790729,0.009268237307661565,0.03711404733024047,500,0
+daily,3,Weather + geography interactions,Month climatology,roc_auc,0.5696378830083566,0.4600736574000911,0.7262521369196852,500,0
+daily,3,Weather + geography interactions,Logistic Regression,average_precision,0.03045774167008525,0.011592897921132677,0.06825422271689904,500,0
+daily,3,Weather + geography interactions,Logistic Regression,roc_auc,0.6880222841225626,0.5260651322466671,0.8067104548992299,500,0
+daily,3,Weather + geography interactions,XGBoost,average_precision,0.060035833749275916,0.02025521889864813,0.14931367200951395,500,0
+daily,3,Weather + geography interactions,XGBoost,roc_auc,0.8318245125348189,0.7317644086764274,0.9130143138618452,500,0
+daily,7,Weather only,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030136986301369864,500,0
+daily,7,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,7,Weather only,Month climatology,average_precision,0.01957279531790729,0.010903884728384392,0.04085161443050643,500,0
+daily,7,Weather only,Month climatology,roc_auc,0.5696378830083566,0.4369915351192926,0.7502629449838187,500,0
+daily,7,Weather only,Logistic Regression,average_precision,0.07507999240306597,0.02002663628300433,0.17676019507540844,500,0
+daily,7,Weather only,Logistic Regression,roc_auc,0.8375116063138347,0.6845264889196676,0.9163552126917713,500,0
+daily,7,Weather only,XGBoost,average_precision,0.05780606093357278,0.030882555196069396,0.11111419740737839,500,0
+daily,7,Weather only,XGBoost,roc_auc,0.8454038997214485,0.7619219705503701,0.9144464663386935,500,0
+daily,7,Weather + geography,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030136986301369864,500,0
+daily,7,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,7,Weather + geography,Month climatology,average_precision,0.01957279531790729,0.010903884728384392,0.04085161443050643,500,0
+daily,7,Weather + geography,Month climatology,roc_auc,0.5696378830083566,0.4369915351192926,0.7502629449838187,500,0
+daily,7,Weather + geography,Logistic Regression,average_precision,0.02986688129218962,0.011740999496361707,0.06481398847922422,500,0
+daily,7,Weather + geography,Logistic Regression,roc_auc,0.6816388115134633,0.48319258402080206,0.7958966643637201,500,0
+daily,7,Weather + geography,XGBoost,average_precision,0.05671212178999017,0.022211105888002833,0.12363820475584175,500,0
+daily,7,Weather + geography,XGBoost,roc_auc,0.8266016713091922,0.7217311404644071,0.8950366100323623,500,0
+daily,7,Weather + geography interactions,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030136986301369864,500,0
+daily,7,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,7,Weather + geography interactions,Month climatology,average_precision,0.01957279531790729,0.010903884728384392,0.04085161443050643,500,0
+daily,7,Weather + geography interactions,Month climatology,roc_auc,0.5696378830083566,0.4369915351192926,0.7502629449838187,500,0
+daily,7,Weather + geography interactions,Logistic Regression,average_precision,0.03045774167008525,0.011815028846436088,0.06619403019625841,500,0
+daily,7,Weather + geography interactions,Logistic Regression,roc_auc,0.6880222841225626,0.49403527476157416,0.8000781573310753,500,0
+daily,7,Weather + geography interactions,XGBoost,average_precision,0.060035833749275916,0.021534397136542722,0.13074681877993186,500,0
+daily,7,Weather + geography interactions,XGBoost,roc_auc,0.8318245125348189,0.7175458373379326,0.9072351508646439,500,0
+daily,14,Weather only,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,14,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,14,Weather only,Month climatology,average_precision,0.01957279531790729,0.010438205399017252,0.04391497433140021,500,0
+daily,14,Weather only,Month climatology,roc_auc,0.5696378830083566,0.42151353609086073,0.7398240980757886,500,0
+daily,14,Weather only,Logistic Regression,average_precision,0.07507999240306597,0.02124302206470181,0.19844242148797892,500,0
+daily,14,Weather only,Logistic Regression,roc_auc,0.8375116063138347,0.6969779194177297,0.9230930527351346,500,0
+daily,14,Weather only,XGBoost,average_precision,0.05780606093357278,0.029236291527367352,0.11816462217521313,500,0
+daily,14,Weather only,XGBoost,roc_auc,0.8454038997214485,0.7534916201117318,0.9118031509695291,500,0
+daily,14,Weather + geography,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,14,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,14,Weather + geography,Month climatology,average_precision,0.01957279531790729,0.010438205399017252,0.04391497433140021,500,0
+daily,14,Weather + geography,Month climatology,roc_auc,0.5696378830083566,0.42151353609086073,0.7398240980757886,500,0
+daily,14,Weather + geography,Logistic Regression,average_precision,0.02986688129218962,0.011505644750359536,0.06744438547283474,500,0
+daily,14,Weather + geography,Logistic Regression,roc_auc,0.6816388115134633,0.49361116998318844,0.8055653894716395,500,0
+daily,14,Weather + geography,XGBoost,average_precision,0.05671212178999017,0.02155167577242569,0.13485621330410966,500,0
+daily,14,Weather + geography,XGBoost,roc_auc,0.8266016713091922,0.7166690233785822,0.8989997429250467,500,0
+daily,14,Weather + geography interactions,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,14,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,14,Weather + geography interactions,Month climatology,average_precision,0.01957279531790729,0.010438205399017252,0.04391497433140021,500,0
+daily,14,Weather + geography interactions,Month climatology,roc_auc,0.5696378830083566,0.42151353609086073,0.7398240980757886,500,0
+daily,14,Weather + geography interactions,Logistic Regression,average_precision,0.03045774167008525,0.011889573062907959,0.06833686086461346,500,0
+daily,14,Weather + geography interactions,Logistic Regression,roc_auc,0.6880222841225626,0.5073624123973697,0.8066152059386973,500,0
+daily,14,Weather + geography interactions,XGBoost,average_precision,0.060035833749275916,0.02116544838414879,0.1522486804207115,500,0
+daily,14,Weather + geography interactions,XGBoost,roc_auc,0.8318245125348189,0.7009543593070012,0.91084948616491,500,0
+daily,30,Weather only,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,30,Weather only,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,30,Weather only,Month climatology,average_precision,0.01957279531790729,0.010530637867686618,0.039822631330729635,500,0
+daily,30,Weather only,Month climatology,roc_auc,0.5696378830083566,0.4019813818410766,0.75183815399137,500,0
+daily,30,Weather only,Logistic Regression,average_precision,0.07507999240306597,0.023466008323601052,0.1905563616997293,500,0
+daily,30,Weather only,Logistic Regression,roc_auc,0.8375116063138347,0.6895087047353761,0.9338326701877722,500,0
+daily,30,Weather only,XGBoost,average_precision,0.05780606093357278,0.029825896369651907,0.11495821048128026,500,0
+daily,30,Weather only,XGBoost,roc_auc,0.8454038997214485,0.752360946677548,0.9145763479332757,500,0
+daily,30,Weather + geography,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,30,Weather + geography,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,30,Weather + geography,Month climatology,average_precision,0.01957279531790729,0.010530637867686618,0.039822631330729635,500,0
+daily,30,Weather + geography,Month climatology,roc_auc,0.5696378830083566,0.4019813818410766,0.75183815399137,500,0
+daily,30,Weather + geography,Logistic Regression,average_precision,0.02986688129218962,0.012315111047820241,0.06861393426498363,500,0
+daily,30,Weather + geography,Logistic Regression,roc_auc,0.6816388115134633,0.48499475833725125,0.8250684459482888,500,0
+daily,30,Weather + geography,XGBoost,average_precision,0.05671212178999017,0.02588623029766757,0.14846917636963874,500,0
+daily,30,Weather + geography,XGBoost,roc_auc,0.8266016713091922,0.7100484069465336,0.919545904578739,500,0
+daily,30,Weather + geography interactions,Constant prevalence,average_precision,0.01643835616438356,0.00684931506849315,0.030856164383561615,500,0
+daily,30,Weather + geography interactions,Constant prevalence,roc_auc,0.5,0.5,0.5,500,0
+daily,30,Weather + geography interactions,Month climatology,average_precision,0.01957279531790729,0.010530637867686618,0.039822631330729635,500,0
+daily,30,Weather + geography interactions,Month climatology,roc_auc,0.5696378830083566,0.4019813818410766,0.75183815399137,500,0
+daily,30,Weather + geography interactions,Logistic Regression,average_precision,0.03045774167008525,0.012565056007562869,0.06909400135270037,500,0
+daily,30,Weather + geography interactions,Logistic Regression,roc_auc,0.6880222841225626,0.49167086212050576,0.8299341959133059,500,0
+daily,30,Weather + geography interactions,XGBoost,average_precision,0.060035833749275916,0.02506209804365934,0.1613263365053472,500,0
+daily,30,Weather + geography interactions,XGBoost,roc_auc,0.8318245125348189,0.7066436387321272,0.9310424546307541,500,0

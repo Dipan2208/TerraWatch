@@ -1,0 +1,7 @@
+model,average_precision,roc_auc
+Constant daily prevalence,0.01643835616438356,0.5
+Location climatology (daily maximum),0.01643835616438356,0.5
+Month climatology (daily maximum),0.01957279531790729,0.5696378830083566
+Location-month climatology (daily maximum),0.02391228664647868,0.6509981429897864
+Logistic Regression (daily maximum),0.04902081576553259,0.7568477251624884
+XGBoost (daily maximum),0.0576399616994535,0.8227715877437325

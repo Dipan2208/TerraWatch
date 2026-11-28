@@ -1,0 +1,81 @@
+dataset,comparison,metric,point_difference,ci_lower,ci_upper,valid_bootstrap_samples
+Unseen location - point level,Logistic Regression minus Constant prevalence,average_precision,0.010340931204197035,0.0003104651923380781,0.027921219421200596,2000
+Unseen location - point level,Logistic Regression minus Constant prevalence,roc_auc,0.32802108121300866,0.09266994888638617,0.40497960949803574,2000
+Unseen location - point level,Logistic Regression minus Month climatology,average_precision,0.010352247111179009,-0.00016579430732041646,0.02788191144491174,2000
+Unseen location - point level,Logistic Regression minus Month climatology,roc_auc,0.34634129599121355,-0.05899637648061873,0.4940582131280033,2000
+Unseen location - point level,XGBoost minus Constant prevalence,average_precision,0.0020368049647226574,0.0003568046473530204,0.005629006245046432,2000
+Unseen location - point level,XGBoost minus Constant prevalence,roc_auc,0.21831716395143086,0.07198902846103758,0.3029522536220757,2000
+Unseen location - point level,XGBoost minus Month climatology,average_precision,0.0020481208717046304,-0.00013933318501558274,0.005358754363393828,2000
+Unseen location - point level,XGBoost minus Month climatology,roc_auc,0.23663737872963575,-0.06700710666027021,0.3545725411457559,2000
+Unseen location - point level,Logistic Regression minus XGBoost,average_precision,0.00830412623947438,-0.0007104029475477594,0.0237953850367914,2000
+Unseen location - point level,Logistic Regression minus XGBoost,roc_auc,0.1097039172615778,-0.049633374359878864,0.17679357451372474,2000
+Unseen location - daily level,Logistic Regression minus Constant prevalence,average_precision,0.058641636238682404,0.011652240013632955,0.1747688708120424,2000
+Unseen location - daily level,Logistic Regression minus Constant prevalence,roc_auc,0.3375116063138347,0.1873704632237033,0.42464950779432076,2000
+Unseen location - daily level,Logistic Regression minus Month climatology,average_precision,0.05550719708515868,-0.0005557760382087952,0.16809401333896964,2000
+Unseen location - daily level,Logistic Regression minus Month climatology,roc_auc,0.2678737233054781,-0.030005779490219233,0.44521853579700293,2000
+Unseen location - daily level,XGBoost minus Constant prevalence,average_precision,0.04136770476918922,0.01836214338028305,0.09371277882961498,2000
+Unseen location - daily level,XGBoost minus Constant prevalence,roc_auc,0.34540389972144847,0.26168355214388833,0.41586047060409925,2000
+Unseen location - daily level,XGBoost minus Month climatology,average_precision,0.03823326561566549,0.011086289829181537,0.0847660638339036,2000
+Unseen location - daily level,XGBoost minus Month climatology,roc_auc,0.27576601671309187,0.11129458102493076,0.39457639895783814,2000
+Unseen location - daily level,Logistic Regression minus XGBoost,average_precision,0.017273931469493187,-0.04475034858148616,0.11143582289648513,2000
+Unseen location - daily level,Logistic Regression minus XGBoost,roc_auc,-0.00789229340761377,-0.17752560374257187,0.10694693830570919,2000
+Weather only - point level,Logistic Regression minus Constant prevalence,average_precision,0.010340931204197035,0.00027669658683077424,0.02776265353365349,2000
+Weather only - point level,Logistic Regression minus Constant prevalence,roc_auc,0.32802108121300866,0.07944835415926123,0.4006909089325401,2000
+Weather only - point level,Logistic Regression minus Month climatology,average_precision,0.010352247111179009,-0.00020868932164953857,0.02744324623480418,2000
+Weather only - point level,Logistic Regression minus Month climatology,roc_auc,0.34634129599121355,-0.05338823115274274,0.4900788287217654,2000
+Weather only - point level,XGBoost minus Constant prevalence,average_precision,0.0020368049647226574,0.0003747332418884376,0.005265045786008856,2000
+Weather only - point level,XGBoost minus Constant prevalence,roc_auc,0.21831716395143086,0.07742300452267767,0.3017334529909501,2000
+Weather only - point level,XGBoost minus Month climatology,average_precision,0.0020481208717046304,-9.493214885410366e-05,0.005134502457042875,2000
+Weather only - point level,XGBoost minus Month climatology,roc_auc,0.23663737872963575,-0.05761982136643478,0.3469026761762074,2000
+Weather only - point level,Logistic Regression minus XGBoost,average_precision,0.00830412623947438,-0.0006673902107460644,0.0236598259526151,2000
+Weather only - point level,Logistic Regression minus XGBoost,roc_auc,0.1097039172615778,-0.07214530715650488,0.17934641694711045,2000
+Weather only - daily level,Logistic Regression minus Constant prevalence,average_precision,0.058641636238682404,0.01209772227815792,0.1678274972865476,1999
+Weather only - daily level,Logistic Regression minus Constant prevalence,roc_auc,0.3375116063138347,0.19610290491601173,0.4254187046838981,1999
+Weather only - daily level,Logistic Regression minus Month climatology,average_precision,0.05550719708515868,0.0007602239143627287,0.16226764522631712,1999
+Weather only - daily level,Logistic Regression minus Month climatology,roc_auc,0.2678737233054781,-0.004627071823204278,0.44052124180601526,1999
+Weather only - daily level,XGBoost minus Constant prevalence,average_precision,0.04136770476918922,0.01863344826656758,0.09069151153695662,1999
+Weather only - daily level,XGBoost minus Constant prevalence,roc_auc,0.34540389972144847,0.2642153816452219,0.414309621195866,1999
+Weather only - daily level,XGBoost minus Month climatology,average_precision,0.03823326561566549,0.012355082864235973,0.0814787989506427,1999
+Weather only - daily level,XGBoost minus Month climatology,roc_auc,0.27576601671309187,0.12018772613952611,0.3938009056302232,1999
+Weather only - daily level,Logistic Regression minus XGBoost,average_precision,0.017273931469493187,-0.04540114765445135,0.11135884571591896,1999
+Weather only - daily level,Logistic Regression minus XGBoost,roc_auc,-0.00789229340761377,-0.1801398736582123,0.11246950821246776,1999
+Weather + geography - point level,Logistic Regression minus Constant prevalence,average_precision,0.004673050614110361,0.0003905354635938936,0.01342654919591419,2000
+Weather + geography - point level,Logistic Regression minus Constant prevalence,roc_auc,0.30473945939349567,0.11121028193794336,0.3829077712384974,2000
+Weather + geography - point level,Logistic Regression minus Month climatology,average_precision,0.004684366521092335,-0.0001800609255415039,0.013370052088586484,2000
+Weather + geography - point level,Logistic Regression minus Month climatology,roc_auc,0.32305967417170056,-0.04159492885323577,0.44739824052114097,2000
+Weather + geography - point level,XGBoost minus Constant prevalence,average_precision,0.002510403182422797,0.0005970033252962531,0.009387493607548246,2000
+Weather + geography - point level,XGBoost minus Constant prevalence,roc_auc,0.19949356275550678,0.07475463771223705,0.3156080634161593,2000
+Weather + geography - point level,XGBoost minus Month climatology,average_precision,0.00252171908940477,0.00011127059545384703,0.009111594372023045,2000
+Weather + geography - point level,XGBoost minus Month climatology,roc_auc,0.21781377753371167,-0.054474081598750654,0.3299865274996457,2000
+Weather + geography - point level,Logistic Regression minus XGBoost,average_precision,0.0021626474316875643,-0.006234310543723995,0.00876556056305105,2000
+Weather + geography - point level,Logistic Regression minus XGBoost,roc_auc,0.10524589663798889,-0.051007580456179744,0.16215854780685415,2000
+Weather + geography - daily level,Logistic Regression minus Constant prevalence,average_precision,0.013428525127806061,0.002212930371935433,0.044797969336046364,2000
+Weather + geography - daily level,Logistic Regression minus Constant prevalence,roc_auc,0.18163881151346328,-0.015120458679966416,0.30466956346371166,2000
+Weather + geography - daily level,Logistic Regression minus Month climatology,average_precision,0.01029408597428233,-0.010172318223287995,0.03795555030422762,2000
+Weather + geography - daily level,Logistic Regression minus Month climatology,roc_auc,0.11200092850510668,-0.205401486191666,0.298736022319575,2000
+Weather + geography - daily level,XGBoost minus Constant prevalence,average_precision,0.04027376562560661,0.011816262127504999,0.10896718236138032,2000
+Weather + geography - daily level,XGBoost minus Constant prevalence,roc_auc,0.32660167130919215,0.22450481998143065,0.4028719374721062,2000
+Weather + geography - daily level,XGBoost minus Month climatology,average_precision,0.03713932647208287,0.004731147616224359,0.09892226999200468,2000
+Weather + geography - daily level,XGBoost minus Month climatology,roc_auc,0.25696378830083555,0.055461084560930414,0.386228918804963,2000
+Weather + geography - daily level,Logistic Regression minus XGBoost,average_precision,-0.026845240497800547,-0.08007587934006519,-0.004434436800939742,2000
+Weather + geography - daily level,Logistic Regression minus XGBoost,roc_auc,-0.14496285979572887,-0.3079989258275814,-0.049237026276218634,2000
+Weather + geography interactions - point level,Logistic Regression minus Constant prevalence,average_precision,0.004683797100386098,0.0003562330408008877,0.014319655656279705,2000
+Weather + geography interactions - point level,Logistic Regression minus Constant prevalence,roc_auc,0.3022873573738484,0.09742095616509495,0.3789294341087623,2000
+Weather + geography interactions - point level,Logistic Regression minus Month climatology,average_precision,0.0046951130073680705,-0.00016619110426245581,0.014101523953723528,2000
+Weather + geography interactions - point level,Logistic Regression minus Month climatology,roc_auc,0.32060757215205327,-0.06465511182358635,0.447345948879694,2000
+Weather + geography interactions - point level,XGBoost minus Constant prevalence,average_precision,0.0028643224648068413,0.0005123977046496734,0.009778490355743935,2000
+Weather + geography interactions - point level,XGBoost minus Constant prevalence,roc_auc,0.20261684666544644,0.05117707108631413,0.31399833871573846,2000
+Weather + geography interactions - point level,XGBoost minus Month climatology,average_precision,0.0028756383717888144,-2.381862692712962e-05,0.009396566182209713,2000
+Weather + geography interactions - point level,XGBoost minus Month climatology,roc_auc,0.22093706144365133,-0.08435027583638749,0.34280041730593497,2000
+Weather + geography interactions - point level,Logistic Regression minus XGBoost,average_precision,0.0018194746355792565,-0.006060305511606383,0.008412720121110244,2000
+Weather + geography interactions - point level,Logistic Regression minus XGBoost,roc_auc,0.09967051070840194,-0.051682489436987715,0.1528651528189138,2000
+Weather + geography interactions - daily level,Logistic Regression minus Constant prevalence,average_precision,0.014019385505701691,0.0024849904560217467,0.04773113400292575,2000
+Weather + geography interactions - daily level,Logistic Regression minus Constant prevalence,roc_auc,0.1880222841225626,0.002753372203945822,0.3172422306301161,2000
+Weather + geography interactions - daily level,Logistic Regression minus Month climatology,average_precision,0.01088494635217796,-0.009569289492502962,0.03887436931299494,2000
+Weather + geography interactions - daily level,Logistic Regression minus Month climatology,roc_auc,0.118384401114206,-0.18266757520163454,0.29521946073698174,2000
+Weather + geography interactions - daily level,XGBoost minus Constant prevalence,average_precision,0.04359747758489235,0.012019949663721746,0.12704388247111806,2000
+Weather + geography interactions - daily level,XGBoost minus Constant prevalence,roc_auc,0.3318245125348189,0.21381452580174765,0.41589251215854867,2000
+Weather + geography interactions - daily level,XGBoost minus Month climatology,average_precision,0.04046303843136863,0.005895703110230979,0.1182891758274238,2000
+Weather + geography interactions - daily level,XGBoost minus Month climatology,roc_auc,0.2621866295264623,0.0712778796845311,0.3904812291827617,2000
+Weather + geography interactions - daily level,Logistic Regression minus XGBoost,average_precision,-0.029578092079190665,-0.09281946762948892,-0.0033085776442541973,2000
+Weather + geography interactions - daily level,Logistic Regression minus XGBoost,roc_auc,-0.14380222841225632,-0.2975823871697992,-0.03635379001185536,2000

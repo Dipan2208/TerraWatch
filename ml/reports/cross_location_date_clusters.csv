@@ -1,0 +1,9 @@
+start_date,end_date,positive_dates,total_positive_location_days,max_locations_on_one_date,locations_involved
+2022-05-11,2022-05-11,1,2,2,"Nellore, Ongole"
+2022-08-08,2022-08-08,1,1,1,Srikakulam
+2022-09-09,2022-09-09,1,1,1,Machilipatnam
+2022-10-04,2022-10-04,1,1,1,Srikakulam
+2022-10-15,2022-10-15,1,1,1,Visakhapatnam
+2022-11-01,2022-11-01,1,1,1,Nellore
+2023-07-24,2023-07-27,4,8,3,"Visakhapatnam; Rajamahendravaram, Srikakulam, Visakhapatnam; Eluru, Kakinada, Rajamahendravaram; Eluru"
+2023-12-04,2023-12-05,2,9,6,"Nellore, Ongole, Tirupati; Guntur, Kadapa, Kakinada, Nellore, Ongole, Rajamahendravaram"

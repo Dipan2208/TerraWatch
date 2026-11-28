@@ -1,0 +1,61 @@
+location,model,validation_records,positive_cases,average_precision,roc_auc
+Amaravati,Constant prevalence,730,0,,
+Amaravati,Month climatology,730,0,,
+Amaravati,Logistic Regression,730,0,,
+Amaravati,XGBoost,730,0,,
+Anantapur,Constant prevalence,730,0,,
+Anantapur,Month climatology,730,0,,
+Anantapur,Logistic Regression,730,0,,
+Anantapur,XGBoost,730,0,,
+Eluru,Constant prevalence,730,2,0.0027397260273972603,0.5
+Eluru,Month climatology,730,2,0.004672897196261682,0.45604395604395603
+Eluru,Logistic Regression,730,2,0.21428571428571427,0.985576923076923
+Eluru,XGBoost,730,2,0.01636100386100386,0.7967032967032966
+Guntur,Constant prevalence,730,1,0.0013698630136986301,0.5
+Guntur,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Guntur,Logistic Regression,730,1,0.012048192771084338,0.887517146776406
+Guntur,XGBoost,730,1,0.0136986301369863,0.9012345679012346
+Kadapa,Constant prevalence,730,1,0.0013698630136986301,0.5
+Kadapa,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Kadapa,Logistic Regression,730,1,0.04,0.9670781893004116
+Kadapa,XGBoost,730,1,0.00558659217877095,0.7558299039780522
+Kakinada,Constant prevalence,730,2,0.0027397260273972603,0.5
+Kakinada,Month climatology,730,2,0.003209040625596033,0.43475274725274726
+Kakinada,Logistic Regression,730,2,0.055322128851540614,0.9574175824175825
+Kakinada,XGBoost,730,2,0.008683420855213803,0.7692307692307692
+Kurnool,Constant prevalence,730,0,,
+Kurnool,Month climatology,730,0,,
+Kurnool,Logistic Regression,730,0,,
+Kurnool,XGBoost,730,0,,
+Machilipatnam,Constant prevalence,730,1,0.0013698630136986301,0.5
+Machilipatnam,Month climatology,730,1,0.008333333333333333,0.8772290809327846
+Machilipatnam,Logistic Regression,730,1,0.007633587786259542,0.821673525377229
+Machilipatnam,XGBoost,730,1,0.00558659217877095,0.7558299039780522
+Nellore,Constant prevalence,730,4,0.005479452054794521,0.5
+Nellore,Month climatology,730,4,0.009893036161833155,0.5823002754820936
+Nellore,Logistic Regression,730,4,0.06668532085198751,0.7930440771349863
+Nellore,XGBoost,730,4,0.008860406323417752,0.5971074380165289
+Ongole,Constant prevalence,730,3,0.00410958904109589,0.5
+Ongole,Month climatology,730,3,0.00544775287164046,0.4977074736359468
+Ongole,Logistic Regression,730,3,0.01927670257342798,0.7579092159559835
+Ongole,XGBoost,730,3,0.017396481857227915,0.7368179734066942
+Rajamahendravaram,Constant prevalence,730,3,0.00410958904109589,0.5
+Rajamahendravaram,Month climatology,730,3,0.0051560811240384,0.4275561668959193
+Rajamahendravaram,Logistic Regression,730,3,0.01616822717546792,0.8184319119669876
+Rajamahendravaram,XGBoost,730,3,0.01036124229956829,0.7482806052269599
+Srikakulam,Constant prevalence,730,3,0.00410958904109589,0.5
+Srikakulam,Month climatology,730,3,0.005979435847675468,0.5412654745529574
+Srikakulam,Logistic Regression,730,3,0.005888524385383641,0.5433287482806052
+Srikakulam,XGBoost,730,3,0.018710120587916074,0.6776707932141219
+Tirupati,Constant prevalence,730,1,0.0013698630136986301,0.5
+Tirupati,Month climatology,730,1,0.0020408163265306124,0.37105624142661175
+Tirupati,Logistic Regression,730,1,0.018518518518518517,0.9272976680384087
+Tirupati,XGBoost,730,1,0.003787878787878788,0.6392318244170097
+Visakhapatnam,Constant prevalence,730,3,0.00410958904109589,0.5
+Visakhapatnam,Month climatology,730,3,0.0051781238811314,0.4986244841815681
+Visakhapatnam,Logistic Regression,730,3,0.01146154546755663,0.729481889041724
+Visakhapatnam,XGBoost,730,3,0.013031674208144797,0.7138927097661623
+Vizianagaram,Constant prevalence,730,0,,
+Vizianagaram,Month climatology,730,0,,
+Vizianagaram,Logistic Regression,730,0,,
+Vizianagaram,XGBoost,730,0,,

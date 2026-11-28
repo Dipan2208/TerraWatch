@@ -1,0 +1,3 @@
+model,positive_dates,total_dates,average_precision,roc_auc
+Logistic,12,730,0.04902081576553259,0.7568477251624884
+XGBoost,12,730,0.0576399616994535,0.8227715877437325

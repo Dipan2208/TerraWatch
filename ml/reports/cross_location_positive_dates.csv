@@ -1,0 +1,13 @@
+target_date,positive_location_count,positive_locations,date_gap,cluster_id
+2022-05-11,2,"Nellore, Ongole",,1
+2022-08-08,1,Srikakulam,89.0,2
+2022-09-09,1,Machilipatnam,32.0,3
+2022-10-04,1,Srikakulam,25.0,4
+2022-10-15,1,Visakhapatnam,11.0,5
+2022-11-01,1,Nellore,17.0,6
+2023-07-24,1,Visakhapatnam,265.0,7
+2023-07-25,3,"Rajamahendravaram, Srikakulam, Visakhapatnam",1.0,7
+2023-07-26,3,"Eluru, Kakinada, Rajamahendravaram",1.0,7
+2023-07-27,1,Eluru,1.0,7
+2023-12-04,3,"Nellore, Ongole, Tirupati",130.0,8
+2023-12-05,6,"Guntur, Kadapa, Kakinada, Nellore, Ongole, Rajamahendravaram",1.0,8

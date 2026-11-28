@@ -1,0 +1,13 @@
+feature_configuration,model,average_precision,roc_auc
+Weather only,Constant prevalence,0.002191780821917808,0.5
+Weather only,Month climatology,0.002180464914935835,0.4816797852217951
+Weather only,Logistic Regression,0.012532712026114844,0.8280210812130087
+Weather only,XGBoost,0.004228585786640465,0.7183171639514309
+Weather + geography,Constant prevalence,0.002191780821917808,0.5
+Weather + geography,Month climatology,0.002180464914935835,0.4816797852217951
+Weather + geography,Logistic Regression,0.006864831436028169,0.8047394593934957
+Weather + geography,XGBoost,0.004702184004340605,0.6994935627555068
+Weather + geography interactions,Constant prevalence,0.002191780821917808,0.5
+Weather + geography interactions,Month climatology,0.002180464914935835,0.4816797852217951
+Weather + geography interactions,Logistic Regression,0.006875577922303906,0.8022873573738484
+Weather + geography interactions,XGBoost,0.005056103286724649,0.7026168466654464
