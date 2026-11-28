@@ -1,0 +1,10 @@
+model,alert_budget,lead_window_days,total_alert_days,total_events,pre_event_detected,ongoing_event_detected,total_detected_events,missed_events,event_detection_rate,false_alert_days,alerts_in_event_windows,event_window_alert_precision,average_pre_event_lead_days
+Logistic Regression,0.05,1,37,8,0,4,4,4,0.5,30,7,0.1891891891891892,
+Logistic Regression,0.05,2,37,8,1,4,5,3,0.625,29,8,0.21621621621621623,2.0
+Logistic Regression,0.05,3,37,8,1,4,5,3,0.625,29,8,0.21621621621621623,2.0
+Monthly climatology,0.05,1,37,8,1,1,1,7,0.125,35,2,0.05405405405405406,1.0
+Monthly climatology,0.05,2,37,8,1,1,1,7,0.125,35,2,0.05405405405405406,1.0
+Monthly climatology,0.05,3,37,8,1,1,1,7,0.125,35,2,0.05405405405405406,1.0
+XGBoost,0.05,1,37,8,1,2,2,6,0.25,34,3,0.08108108108108109,1.0
+XGBoost,0.05,2,37,8,4,2,4,4,0.5,31,6,0.16216216216216217,1.75
+XGBoost,0.05,3,37,8,5,2,5,3,0.625,28,9,0.24324324324324326,2.4

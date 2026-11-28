@@ -1,0 +1,9 @@
+event_id,event_start,event_end,event_duration_days,detected,pre_event_detected,ongoing_event_detected,first_alert_issue_date,pre_event_lead_days,alerts_in_window
+EVENT_01,2022-05-11,2022-05-11,1,0,0,0,,,0
+EVENT_02,2022-08-08,2022-08-08,1,1,1,0,2022-08-05,3.0,1
+EVENT_03,2022-09-09,2022-09-09,1,0,0,0,,,0
+EVENT_04,2022-10-04,2022-10-04,1,0,0,0,,,0
+EVENT_05,2022-10-15,2022-10-15,1,1,1,0,2022-10-12,3.0,1
+EVENT_06,2022-11-01,2022-11-01,1,0,0,0,,,0
+EVENT_07,2023-07-24,2023-07-27,4,1,1,0,2023-07-21,3.0,1
+EVENT_08,2023-12-04,2023-12-05,2,0,0,0,,,0
