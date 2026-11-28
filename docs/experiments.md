@@ -680,7 +680,151 @@ These are different evaluation objectives.
 
 ---
 
-## 17. Consolidated Findings
+---
+
+## 17. Final Holdout Evaluation (2024–2025)
+
+### 17.1 Objective
+
+A final chronological holdout evaluation was conducted to assess whether the selected Logistic Regression model could rank heavy-rainfall risk during a previously untouched period.
+
+The evaluation followed a Leave-One-Location-Out (LOLO) strategy across all 15 sampling locations.
+
+### 17.2 Evaluation Methodology
+
+For each held-out location:
+
+- Training period: 2015–2019, using the other 14 locations.
+- Calibration period: 2020–2021, using the other 14 locations.
+- Final test period: 2024–2025, using only the held-out location.
+
+The 2022–2023 validation period was excluded from this final experiment.
+
+Model configuration:
+
+- Median imputation.
+- Standard scaling.
+- Balanced Logistic Regression.
+- Maximum 3,000 iterations.
+- Sigmoid probability calibration using the separate calibration period.
+
+The final evaluation generated 10,965 point-level predictions across 15 locations.
+
+### 17.3 Point-Level Results
+
+| Metric | Result |
+|---|---:|
+| Test records | 10,965 |
+| Positive location-days | 38 |
+| Positive prevalence | 0.3466% |
+| Average Precision | 0.007704 |
+| ROC-AUC | 0.746697 |
+| Brier score | 0.003486 |
+| Mean predicted score | 0.004615 |
+
+### 17.4 Daily-Event Results
+
+Point-level predictions were aggregated into daily event scores.
+
+For each date:
+
+- Actual daily event = maximum actual rainfall label across the 15 locations.
+- Daily risk score = maximum predicted score across the 15 locations.
+
+This maximum score is a ranking score, not a calibrated probability of a regional event.
+
+| Metric | Result |
+|---|---:|
+| Test dates | 731 |
+| Positive event dates | 18 |
+| Event prevalence | 2.4624% |
+| Average Precision | 0.071634 |
+| ROC-AUC | 0.776219 |
+| Brier score | 0.024430 |
+| Mean daily score | 0.009213 |
+
+### 17.5 Daily Benchmark Comparison
+
+The final model was compared against constant historical prevalence and monthly climatology.
+
+Monthly climatology was calculated using training-period data through 2019 only, with Beta(1,1) smoothing.
+
+| Model | Average Precision | ROC-AUC | Brier score |
+|---|---:|---:|---:|
+| Constant historical prevalence | 0.024624 | 0.500000 | 0.024029 |
+| Monthly climatology | 0.055408 | 0.781050 | 0.023604 |
+| TerraWatch Logistic Regression | 0.071634 | 0.776219 | 0.024430 |
+
+Logistic Regression achieved the highest observed Average Precision, approximately 29.3% higher than monthly climatology.
+
+However:
+
+- Monthly climatology achieved slightly higher ROC-AUC.
+- Monthly climatology achieved a lower Brier score.
+- Logistic Regression did not establish superior overall probability quality.
+
+The result suggests useful ranking information, but does not demonstrate reliable probability calibration.
+
+### 17.6 Paired Moving-Block Bootstrap
+
+A paired moving-block bootstrap compared daily Average Precision between Logistic Regression and monthly climatology.
+
+Configuration:
+
+- 2,000 bootstrap repetitions.
+- Block lengths of 3, 7, 14 and 30 days.
+- Fixed random seed: 42.
+
+Observed Average Precision difference:
+
+`0.016226`
+
+| Block length | 95% confidence interval | Fraction of positive differences |
+|---:|---:|---:|
+| 3 days | [-0.017883, 0.115403] | 75.45% |
+| 7 days | [-0.022975, 0.096745] | 75.10% |
+| 14 days | [-0.018418, 0.091021] | 78.95% |
+| 30 days | [-0.019288, 0.088489] | 80.45% |
+
+All four confidence intervals include zero.
+
+Therefore, although Logistic Regression achieved higher observed Average Precision, the available evidence does not establish a statistically reliable advantage over monthly climatology.
+
+Only 18 positive daily event dates were available in the final test period, resulting in substantial uncertainty.
+
+### 17.7 Interpretation
+
+The final holdout experiment provides evidence that historical weather features contain useful ranking information for next-day heavy-rainfall risk.
+
+However, the results also demonstrate that:
+
+- Ranking performance and probability calibration are different objectives.
+- Monthly climatology remains a competitive baseline.
+- The observed model advantage is uncertain.
+- The limited number of positive events restricts the strength of conclusions.
+- The current model is not validated for operational rainfall warnings.
+
+### 17.8 Research Conclusion
+
+Balanced Logistic Regression with sigmoid calibration is retained as a production candidate for further research and inference development.
+
+Monthly climatology should remain an important benchmark and complementary seasonal reference.
+
+No operational alert threshold is selected from the final test period.
+
+The current experiment uses historical weather observations to estimate next-day risk. It does not yet incorporate live numerical weather forecasts.
+
+### 17.9 Generated Reports
+
+- `final_holdout_point_predictions.csv`
+- `final_holdout_daily_predictions.csv`
+- `final_holdout_metrics.csv`
+- `final_holdout_daily_benchmark.csv`
+- `final_holdout_bootstrap_uncertainty.csv`
+
+---
+
+## 18. Consolidated Findings
 
 | Experiment | Main finding |
 |---|---|
@@ -699,7 +843,7 @@ These are different evaluation objectives.
 
 ---
 
-## 18. Limitations
+## 19. Limitations
 
 The following limitations apply to the current experimental results.
 
@@ -728,7 +872,7 @@ The following limitations apply to the current experimental results.
 
 ---
 
-## 19. Next Steps
+## 20. Next Steps
 
 The next development stages are:
 
@@ -745,7 +889,7 @@ The next development stages are:
 
 ---
 
-## 20. Final Research Position
+## 21. Final Research Position
 
 TerraWatch has progressed from historical weather-data processing to a series of structured machine learning experiments involving temporal validation, spatial transfer, feature ablation, calibration, uncertainty estimation and event-level evaluation.
 
