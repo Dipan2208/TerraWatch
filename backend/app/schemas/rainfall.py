@@ -2,6 +2,10 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+# ==========================================
+# 1. RAINFALL MODEL INPUT
+# ==========================================
+
 class RainfallFeatures(BaseModel):
     """
     Input features required by the TerraWatch
@@ -34,6 +38,10 @@ class RainfallFeatures(BaseModel):
     day_of_year: int = Field(ge=1, le=366)
 
 
+# ==========================================
+# 2. SINGLE PREDICTION RESPONSE
+# ==========================================
+
 class RainfallPredictionResponse(BaseModel):
     model: str
     prediction_target: str
@@ -43,8 +51,56 @@ class RainfallPredictionResponse(BaseModel):
     message: str
 
 
+# ==========================================
+# 3. BATCH PREDICTION RESPONSE
+# ==========================================
+
 class BatchRainfallPredictionResponse(BaseModel):
     record_number: int
     risk_score: float
     risk_score_percentage: float
     alert_decision: None = None
+
+
+# ==========================================
+# 4. LOCATION RESPONSE
+# ==========================================
+
+class LocationResponse(BaseModel):
+    name: str
+    lat: float
+    lon: float
+
+
+class LocationListResponse(BaseModel):
+    total_locations: int
+    locations: list[LocationResponse]
+
+
+# ==========================================
+# 5. LIVE PREDICTION RESPONSE
+# ==========================================
+
+class LiveRainfallLocationResult(BaseModel):
+    location: str
+    latitude: float
+    longitude: float
+    issue_date: str
+    complete_daily_records: int | None
+    feature_count: int | None
+    model: str | None
+    prediction_target: str | None
+    risk_score: float | None
+    risk_score_percentage: float | None
+    alert_decision: None = None
+    status: str
+    error: str | None
+
+
+class LiveRainfallPredictionResponse(BaseModel):
+    project: str
+    issue_date: str
+    total_locations: int
+    successful_predictions: int
+    failed_predictions: int
+    results: list[LiveRainfallLocationResult]

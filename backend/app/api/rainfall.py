@@ -1,10 +1,14 @@
 
 from fastapi import APIRouter, HTTPException
 
+from backend.app.core.config import settings
+from backend.app.core.logging_config import get_logger
 from backend.app.schemas.rainfall import (
     RainfallFeatures,
     RainfallPredictionResponse,
     BatchRainfallPredictionResponse,
+    LocationListResponse,
+    LiveRainfallPredictionResponse,
 )
 
 from backend.app.services.rainfall_service import (
@@ -12,11 +16,34 @@ from backend.app.services.rainfall_service import (
     generate_batch_predictions,
 )
 
+from backend.app.services.location_service import (
+    get_all_locations,
+)
+
+from backend.app.services.live_rainfall_service import (
+    generate_live_predictions,
+)
+
+logger = get_logger(__name__)
 
 router = APIRouter(
     prefix="/api/v1/rainfall",
     tags=["Rainfall Risk"],
 )
+
+
+@router.get(
+    "/locations",
+    response_model=LocationListResponse,
+)
+def list_locations():
+
+    locations = get_all_locations()
+
+    return {
+        "total_locations": len(locations),
+        "locations": locations,
+    }
 
 
 @router.post(
@@ -31,6 +58,7 @@ def predict_rainfall(features: RainfallFeatures):
         )
 
     except Exception as error:
+        logger.exception("Rainfall prediction failed")
         raise HTTPException(
             status_code=500,
             detail=f"Prediction failed: {str(error)}",
@@ -51,10 +79,13 @@ def predict_rainfall_batch(
             detail="At least one record is required.",
         )
 
-    if len(records) > 100:
+    if len(records) > settings.MAX_BATCH_SIZE:
         raise HTTPException(
             status_code=400,
-            detail="Maximum batch size is 100 records.",
+            detail=(
+                f"Maximum batch size is "
+                f"{settings.MAX_BATCH_SIZE} records."
+            ),
         )
 
     try:
@@ -63,7 +94,25 @@ def predict_rainfall_batch(
         )
 
     except Exception as error:
+        logger.exception("Batch rainfall prediction failed")
         raise HTTPException(
             status_code=500,
             detail=f"Batch prediction failed: {str(error)}",
+        )
+
+
+@router.post(
+    "/predict/live",
+    response_model=LiveRainfallPredictionResponse,
+)
+def predict_live_rainfall():
+
+    try:
+        return generate_live_predictions()
+
+    except Exception as error:
+        logger.exception("Live rainfall prediction failed")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Live rainfall prediction failed: {str(error)}",
         )
