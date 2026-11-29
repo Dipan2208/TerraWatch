@@ -233,50 +233,151 @@ TerraWatch/
 
 *The structure represents the project's intended organisation; individual modules are being developed progressively.*
 
-## 9. Roadmap
 
-### Phase 1 — Data Foundation
-- [x] Historical weather data acquisition.
-- [x] Multi-location data expansion.
-- [x] Initial data validation.
-- [x] Rainfall feature preparation.
-- [x] Monthly rainfall analysis.
-- [x] Rainfall episode audit.
+## Project Progress
 
-### Phase 2 — Machine Learning Research
-- [x] Initial Logistic Regression experiment.
-- [x] Feature ablation experiment.
-- [x] Climatology baseline benchmarking.
-- [x] Initial XGBoost experiments.
-- [x] Chronological validation.
-- [x] Initial event-level evaluation.
-- [ ] Complete leakage and target-horizon audit.
-- [ ] Consolidate model comparisons under identical splits.
-- [ ] Tune decision thresholds using validation data.
-- [ ] Analyse false positives and false negatives.
-- [ ] Evaluate event detection and geographical generalisation.
-- [ ] Finalise model selection and test-set evaluation.
+### 1. Project Setup
+- [x] Project structure and directory organization
+- [x] Python virtual environment setup
+- [x] Dependencies and configuration
+- [x] Git and project documentation setup
 
-### Phase 3 — Model Interpretability and Reliability
-- [ ] Feature importance analysis.
-- [ ] Model explainability.
-- [ ] Probability calibration.
-- [ ] Robustness and sensitivity experiments.
-- [ ] Document limitations and failure cases.
+### 2. Weather Data Collection
+- [x] Historical weather data ingestion using Open-Meteo Archive API
+- [x] Collection of weather data for 15 geographical locations
+- [x] Historical dataset covering 2015–2025
+- [x] Dataset validation and duplicate checks
+- [x] Missing-value validation
+- [x] Live weather ingestion using Open-Meteo Forecast API
+- [x] Hourly-to-daily weather aggregation
+- [x] Complete daily record validation
+- [x] Timezone and timestamp handling
 
-### Phase 4 — Application Development
-- [ ] Develop FastAPI prediction endpoints.
-- [ ] Build a React and TypeScript dashboard.
-- [ ] Integrate interactive geographical visualisation.
-- [ ] Display historical rainfall patterns and model outputs.
-- [ ] Integrate the backend, ML pipeline, and frontend.
+### 3. Feature Engineering
+- [x] Advanced historical feature engineering
+- [x] Rainfall lag and rolling-window features
+- [x] Temperature, humidity and wind features
+- [x] Temporal features
+- [x] Next-day heavy-rainfall target generation
+- [x] Prevention of future-data leakage in feature construction
+- [x] Live feature builder
+- [x] Consistent 17-feature schema between training and inference
+- [x] Live feature generation validation
+- [ ] Complete leakage and target-horizon audit
 
-### Phase 5 — Deployment
-- [ ] Prepare reproducible deployment configuration.
-- [ ] Deploy backend and frontend.
-- [ ] Add project documentation and usage instructions.
-- [ ] Conduct end-to-end testing.
-- [ ] Publish the final project.
+### 4. Machine Learning Experiments
+- [x] Logistic Regression baseline
+- [x] Feature ablation experiments
+- [x] Climatology baseline benchmarking
+- [x] XGBoost experiments
+- [x] Chronological train-validation-test splitting
+- [x] Initial event-level evaluation
+- [x] Location-wise evaluation
+- [x] Leave-One-Location-Out evaluation
+- [x] Moving-block bootstrap analysis
+- [x] Alert-budget and threshold experiments
+- [x] Model comparison and research findings
+- [x] Production model selection and chronological holdout evaluation
+- [ ] Consolidate all model comparisons under identical evaluation splits
+- [ ] Complete detailed false-positive and false-negative analysis
+- [ ] Further evaluate event detection and geographical generalisation
+- [ ] Finalise decision-threshold selection using validation data
+
+### 5. Model Interpretability and Reliability
+- [x] Calibration experiments
+- [x] Calibrated production model
+- [x] Robustness and sensitivity experiments
+- [x] Document limitations and evaluation findings
+- [ ] Feature importance analysis
+- [ ] Model explainability using SHAP or equivalent methods
+- [ ] Further probability calibration assessment
+- [ ] Document detailed model failure cases
+
+### 6. Production ML Model
+- [x] Production Logistic Regression model training
+- [x] Probability calibration pipeline
+- [x] Model serialization using Joblib
+- [x] Model metadata generation
+- [x] Model loading and caching
+- [x] Input feature validation
+- [x] Single-location prediction
+- [x] Batch prediction
+- [x] Production inference smoke testing
+
+### 7. Live Prediction Pipeline
+- [x] Live weather fetching
+- [x] Daily weather aggregation
+- [x] Live feature generation
+- [x] Production model integration
+- [x] Single-location live prediction testing
+- [x] 15-location live prediction testing
+- [x] Multi-location prediction report generation
+- [x] CSV output validation
+
+### 8. Weather Source Compatibility
+- [x] Forecast API vs Archive API comparison
+- [x] Timestamp compatibility investigation
+- [x] Daily precipitation comparison
+- [x] Temperature comparison
+- [x] Humidity comparison
+- [x] Wind-speed comparison
+- [x] 15-location compatibility audit
+- [x] Compatibility reports and documentation
+
+### 9. FastAPI Backend
+- [x] FastAPI application setup
+- [x] Health endpoint
+- [x] Single prediction endpoint
+- [x] Batch prediction endpoint
+- [x] Pydantic request validation
+- [x] Strict 17-feature input schema
+- [x] Production model integration
+- [x] API endpoint registration verification
+- [x] OpenAPI schema verification
+- [x] Live weather-to-FastAPI integration test
+- [x] HTTP 200 prediction response validation
+- [ ] 15-location live prediction through FastAPI
+- [ ] Multi-location API response validation
+- [ ] API error handling and failure testing
+
+### 10. Database and Data Management
+- [ ] Database integration
+- [ ] Historical prediction storage
+- [ ] Live weather data storage
+- [ ] Prediction history retrieval
+- [ ] Database schema and validation
+
+### 11. Frontend Development
+- [ ] React and TypeScript frontend setup
+- [ ] Dashboard layout and UI development
+- [ ] FastAPI backend integration
+- [ ] Interactive geographical risk map
+- [ ] Historical rainfall visualisation
+- [ ] Weather analytics dashboard
+- [ ] ML risk-score visualisation
+- [ ] Location-wise prediction display
+- [ ] Prediction history interface
+- [ ] Alert and notification interface
+
+### 12. Application Integration and Testing
+- [ ] Integrate frontend, backend and ML pipeline
+- [ ] End-to-end live prediction testing
+- [ ] Multi-location application testing
+- [ ] API and database integration testing
+- [ ] Error handling and edge-case testing
+- [ ] Performance and reliability testing
+
+### 13. Deployment and Release
+- [ ] Prepare reproducible deployment configuration
+- [ ] Configure production environment variables
+- [ ] Deploy FastAPI backend
+- [ ] Deploy frontend
+- [ ] Configure production database
+- [ ] Add project documentation and usage instructions
+- [ ] Finalise README and project documentation
+- [ ] Conduct final end-to-end testing
+- [ ] Publish the final project
+
 
 ## 10. Running the ML Environment
 
