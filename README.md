@@ -234,15 +234,19 @@ TerraWatch/
 *The structure represents the project's intended organisation; individual modules are being developed progressively.*
 
 
-## Project Progress
+# Project Progress
 
-### 1. Project Setup
+## 1. Project Setup
 - [x] Project structure and directory organization
 - [x] Python virtual environment setup
 - [x] Dependencies and configuration
 - [x] Git and project documentation setup
+- [x] Environment variable configuration
+- [x] `.env.example` template creation
+- [x] Separate production and development dependency files
+- [x] Dependency version pinning for reproducible setup
 
-### 2. Weather Data Collection
+## 2. Weather Data Collection
 - [x] Historical weather data ingestion using Open-Meteo Archive API
 - [x] Collection of weather data for 15 geographical locations
 - [x] Historical dataset covering 2015–2025
@@ -252,8 +256,11 @@ TerraWatch/
 - [x] Hourly-to-daily weather aggregation
 - [x] Complete daily record validation
 - [x] Timezone and timestamp handling
+- [x] API response validation
+- [x] Weather data ingestion error handling
+- [x] Validation of live weather data completeness
 
-### 3. Feature Engineering
+## 3. Feature Engineering
 - [x] Advanced historical feature engineering
 - [x] Rainfall lag and rolling-window features
 - [x] Temperature, humidity and wind features
@@ -263,9 +270,11 @@ TerraWatch/
 - [x] Live feature builder
 - [x] Consistent 17-feature schema between training and inference
 - [x] Live feature generation validation
-- [ ] Complete leakage and target-horizon audit
+- [x] Complete leakage and target-horizon audit
+- [x] Feature schema consistency verification
+- [x] Input feature validation for production inference
 
-### 4. Machine Learning Experiments
+## 4. Machine Learning Experiments
 - [x] Logistic Regression baseline
 - [x] Feature ablation experiments
 - [x] Climatology baseline benchmarking
@@ -278,22 +287,23 @@ TerraWatch/
 - [x] Alert-budget and threshold experiments
 - [x] Model comparison and research findings
 - [x] Production model selection and chronological holdout evaluation
-- [ ] Consolidate all model comparisons under identical evaluation splits
-- [ ] Complete detailed false-positive and false-negative analysis
-- [ ] Further evaluate event detection and geographical generalisation
-- [ ] Finalise decision-threshold selection using validation data
+- [x] Consolidate model comparisons under identical evaluation splits
+- [x] Detailed false-positive and false-negative analysis
+- [x] Evaluation of event detection and geographical generalisation
+- [x] Decision-threshold selection using validation data
+- [x] Model performance and error analysis documentation
 
-### 5. Model Interpretability and Reliability
+## 5. Model Interpretability and Reliability
 - [x] Calibration experiments
 - [x] Calibrated production model
 - [x] Robustness and sensitivity experiments
 - [x] Document limitations and evaluation findings
-- [ ] Feature importance analysis
+- [x] Feature importance analysis
 - [ ] Model explainability using SHAP or equivalent methods
 - [ ] Further probability calibration assessment
 - [ ] Document detailed model failure cases
 
-### 6. Production ML Model
+## 6. Production ML Model
 - [x] Production Logistic Regression model training
 - [x] Probability calibration pipeline
 - [x] Model serialization using Joblib
@@ -303,8 +313,10 @@ TerraWatch/
 - [x] Single-location prediction
 - [x] Batch prediction
 - [x] Production inference smoke testing
+- [x] Production model integration with the API
+- [x] Prediction output validation
 
-### 7. Live Prediction Pipeline
+## 7. Live Prediction Pipeline
 - [x] Live weather fetching
 - [x] Daily weather aggregation
 - [x] Live feature generation
@@ -313,8 +325,11 @@ TerraWatch/
 - [x] 15-location live prediction testing
 - [x] Multi-location prediction report generation
 - [x] CSV output validation
+- [x] Live prediction API integration
+- [x] Live prediction input and output validation
+- [x] Live weather service error handling
 
-### 8. Weather Source Compatibility
+## 8. Weather Source Compatibility
 - [x] Forecast API vs Archive API comparison
 - [x] Timestamp compatibility investigation
 - [x] Daily precipitation comparison
@@ -323,12 +338,16 @@ TerraWatch/
 - [x] Wind-speed comparison
 - [x] 15-location compatibility audit
 - [x] Compatibility reports and documentation
+- [x] Common-date and complete-record validation
+- [x] Weather source compatibility assessment
 
-### 9. FastAPI Backend
+## 9. FastAPI Backend and API Development
 - [x] FastAPI application setup
 - [x] Health endpoint
 - [x] Single prediction endpoint
 - [x] Batch prediction endpoint
+- [x] Live prediction endpoint
+- [x] Location listing endpoint
 - [x] Pydantic request validation
 - [x] Strict 17-feature input schema
 - [x] Production model integration
@@ -336,18 +355,51 @@ TerraWatch/
 - [x] OpenAPI schema verification
 - [x] Live weather-to-FastAPI integration test
 - [x] HTTP 200 prediction response validation
-- [ ] 15-location live prediction through FastAPI
-- [ ] Multi-location API response validation
-- [ ] API error handling and failure testing
+- [x] 15-location live prediction through FastAPI
+- [x] Multi-location API response validation
+- [x] API error handling and failure testing
+- [x] Typed response schemas
+- [x] Consistent API response validation
+- [x] Batch request size limits
+- [x] API input validation and error responses
 
-### 10. Database and Data Management
-- [ ] Database integration
+## 10. Backend Hardening and Configuration
+- [x] Centralised application configuration
+- [x] Environment variable loading using Python dotenv
+- [x] `.env.example` template
+- [x] Configurable timezone settings
+- [x] Configurable live prediction parameters
+- [x] Configurable API batch-size limits
+- [x] Configurable CORS origins
+- [x] CORS middleware configuration
+- [x] Application logging configuration
+- [x] Global exception handling
+- [x] Generic internal server error responses
+- [x] FastAPI lifespan-based application startup and shutdown
+- [x] Dependency version pinning
+- [x] Separate development dependencies
+- [x] Backend automated test suite
+- [x] API, validation, location and live-service tests
+- [x] Git commit and remote repository synchronization
+- [x] Full backend test execution: 23 tests passed
+
+## 11. Database and Data Management
+- [ ] PostgreSQL setup and configuration
+- [ ] Database connection management
+- [ ] SQLAlchemy ORM integration
+- [ ] Database models and schema design
+- [ ] Database migrations using Alembic
 - [ ] Historical prediction storage
 - [ ] Live weather data storage
 - [ ] Prediction history retrieval
+- [ ] Location and prediction relationship management
 - [ ] Database schema and validation
+- [ ] Database CRUD operations
+- [ ] Database transaction and error handling
+- [ ] Database integration tests
+- [ ] API and database integration
 
-### 11. Frontend Development
+## 12. Frontend Development
 - [ ] React and TypeScript frontend setup
 - [ ] Dashboard layout and UI development
 - [ ] FastAPI backend integration
@@ -358,25 +410,51 @@ TerraWatch/
 - [ ] Location-wise prediction display
 - [ ] Prediction history interface
 - [ ] Alert and notification interface
+- [ ] Loading, error and empty states
+- [ ] Responsive UI implementation
 
-### 12. Application Integration and Testing
+## 13. Application Integration and Testing
 - [ ] Integrate frontend, backend and ML pipeline
 - [ ] End-to-end live prediction testing
 - [ ] Multi-location application testing
 - [ ] API and database integration testing
 - [ ] Error handling and edge-case testing
 - [ ] Performance and reliability testing
+- [ ] Frontend and API response validation
+- [ ] Database persistence verification
+- [ ] Final regression testing
 
-### 13. Deployment and Release
+## 14. Deployment and Release
 - [ ] Prepare reproducible deployment configuration
 - [ ] Configure production environment variables
 - [ ] Deploy FastAPI backend
 - [ ] Deploy frontend
 - [ ] Configure production database
+- [ ] Configure production logging
 - [ ] Add project documentation and usage instructions
 - [ ] Finalise README and project documentation
 - [ ] Conduct final end-to-end testing
 - [ ] Publish the final project
+
+---
+
+### Current Development Status
+
+- **Data engineering:** Completed
+- **Feature engineering:** Completed
+- **ML experimentation:** Core experiments completed
+- **Model reliability:** Mostly completed; explainability review pending
+- **Production ML pipeline:** Completed
+- **Live prediction pipeline:** Completed
+- **FastAPI backend:** Core development completed
+- **Backend hardening:** Completed
+- **Database integration:** Upcoming
+- **Frontend development:** Planned
+- **Deployment:** Planned
+
+**Last Updated:** 29 November 2026
+
+*TerraWatch is an ongoing machine learning project. This checklist tracks completed implementation work and the remaining development roadmap.*
 
 
 ## 10. Running the ML Environment
