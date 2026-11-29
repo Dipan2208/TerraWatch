@@ -57,11 +57,12 @@ def predict_rainfall(features: RainfallFeatures):
             features.model_dump()
         )
 
-    except Exception as error:
+    except Exception:
         logger.exception("Rainfall prediction failed")
+
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(error)}",
+            detail="An internal error occurred during rainfall prediction.",
         )
 
 
@@ -93,11 +94,12 @@ def predict_rainfall_batch(
             [record.model_dump() for record in records]
         )
 
-    except Exception as error:
+    except Exception:
         logger.exception("Batch rainfall prediction failed")
+
         raise HTTPException(
             status_code=500,
-            detail=f"Batch prediction failed: {str(error)}",
+            detail="An internal error occurred during batch prediction.",
         )
 
 
@@ -110,9 +112,10 @@ def predict_live_rainfall():
     try:
         return generate_live_predictions()
 
-    except Exception as error:
+    except Exception:
         logger.exception("Live rainfall prediction failed")
+
         raise HTTPException(
             status_code=500,
-            detail=f"Live rainfall prediction failed: {str(error)}",
+            detail="An internal error occurred during live rainfall prediction.",
         )

@@ -1,4 +1,6 @@
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -14,6 +16,15 @@ setup_logging()
 logger = get_logger(__name__)
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("TerraWatch API starting...")
+
+    yield
+
+    logger.info("TerraWatch API shutting down...")
+
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     description=(
@@ -22,6 +33,7 @@ app = FastAPI(
         "locations in Andhra Pradesh."
     ),
     version=settings.API_VERSION,
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -53,16 +65,6 @@ async def global_exception_handler(
             "message": "An unexpected internal server error occurred.",
         },
     )
-
-
-@app.on_event("startup")
-def application_startup():
-    logger.info("TerraWatch API starting...")
-
-
-@app.on_event("shutdown")
-def application_shutdown():
-    logger.info("TerraWatch API shutting down...")
 
 
 @app.get("/")
