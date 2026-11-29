@@ -1,0 +1,5 @@
+variable,valid_days,exact_matches,exact_match_percentage,mae,rmse,bias
+precipitation_sum,1134,1134,100.0,0.0,0.0,0.0
+temperature_2m_mean,1134,1134,100.0,0.0,0.0,0.0
+relative_humidity_2m_mean,1134,1134,100.0,0.0,0.0,0.0
+wind_speed_10m_max,1134,1134,100.0,0.0,0.0,0.0

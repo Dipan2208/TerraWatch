@@ -1,0 +1,5 @@
+variable,valid_common_days,training_mean,historical_forecast_mean,mean_absolute_error,root_mean_squared_error,mean_bias_forecast_minus_training,maximum_absolute_difference
+precipitation_sum,1134,3.615167548500882,3.615167548500882,0.0,0.0,0.0,0.0
+temperature_2m_mean,1134,28.694179894179893,28.694179894179893,0.0,0.0,0.0,0.0
+relative_humidity_2m_mean,1134,68.95943562610229,68.95943562610229,0.0,0.0,0.0,0.0
+wind_speed_10m_max,1134,16.258818342151674,16.258818342151674,0.0,0.0,0.0,0.0

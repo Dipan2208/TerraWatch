@@ -1,0 +1,1429 @@
+=================================================================
+TERRAWATCH 15-LOCATION SOURCE COMPATIBILITY AUDIT
+=================================================================
+Audit period: 2026-08-29 to 2026-11-28
+Locations: 15
+Forecast source: https://api.open-meteo.com/v1/forecast
+Archive source: https://archive-api.open-meteo.com/v1/archive
+
+-------------------------------------------------------
+LOCATION 1/15: Amaravati
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0016, RMSE=0.0127, Bias=-0.0016, Correlation=1.0000
+temperature_2m_mean: MAE=0.0700, RMSE=0.1763, Bias=0.0408, Correlation=0.9953
+relative_humidity_2m_mean: MAE=0.3958, RMSE=0.5633, Bias=-0.0558, Correlation=0.9974
+wind_speed_10m_max: MAE=0.0984, RMSE=0.4848, Bias=0.0048, Correlation=0.9964
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 2/15: Visakhapatnam
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0194, RMSE=0.0950, Bias=-0.0194, Correlation=1.0000
+temperature_2m_mean: MAE=0.0594, RMSE=0.1621, Bias=0.0516, Correlation=0.9955
+relative_humidity_2m_mean: MAE=0.4919, RMSE=1.5788, Bias=-0.2030, Correlation=0.9833
+wind_speed_10m_max: MAE=0.1048, RMSE=0.5390, Bias=0.0113, Correlation=0.9963
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 3/15: Kurnool
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0435, RMSE=0.2556, Bias=-0.0435, Correlation=0.9719
+temperature_2m_mean: MAE=0.0461, RMSE=0.1041, Bias=0.0331, Correlation=0.9982
+relative_humidity_2m_mean: MAE=0.5961, RMSE=1.7897, Bias=0.0289, Correlation=0.9803
+wind_speed_10m_max: MAE=0.1113, RMSE=0.6305, Bias=-0.0210, Correlation=0.9719
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 4/15: Srikakulam
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0048, RMSE=0.0284, Bias=-0.0048, Correlation=1.0000
+temperature_2m_mean: MAE=0.0531, RMSE=0.1137, Bias=0.0309, Correlation=0.9975
+relative_humidity_2m_mean: MAE=0.3898, RMSE=0.8179, Bias=-0.0013, Correlation=0.9938
+wind_speed_10m_max: MAE=0.0968, RMSE=0.6761, Bias=0.0742, Correlation=0.9933
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 5/15: Vizianagaram
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0016, RMSE=0.0127, Bias=0.0016, Correlation=1.0000
+temperature_2m_mean: MAE=0.0501, RMSE=0.1029, Bias=0.0435, Correlation=0.9984
+relative_humidity_2m_mean: MAE=0.4738, RMSE=1.1535, Bias=0.0585, Correlation=0.9903
+wind_speed_10m_max: MAE=0.1145, RMSE=0.6213, Bias=-0.1048, Correlation=0.9922
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 6/15: Kakinada
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0048, RMSE=0.0381, Bias=0.0048, Correlation=1.0000
+temperature_2m_mean: MAE=0.0439, RMSE=0.0865, Bias=0.0392, Correlation=0.9979
+relative_humidity_2m_mean: MAE=0.4241, RMSE=1.0199, Bias=-0.1015, Correlation=0.9906
+wind_speed_10m_max: MAE=0.0355, RMSE=0.1909, Bias=0.0355, Correlation=0.9998
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 7/15: Rajamahendravaram
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0129, RMSE=0.1016, Bias=0.0129, Correlation=1.0000
+temperature_2m_mean: MAE=0.0488, RMSE=0.1096, Bias=0.0184, Correlation=0.9968
+relative_humidity_2m_mean: MAE=0.3710, RMSE=0.7391, Bias=-0.0376, Correlation=0.9923
+wind_speed_10m_max: MAE=0.0919, RMSE=0.4430, Bias=0.0371, Correlation=0.9979
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 8/15: Eluru
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0000, RMSE=0.0000, Bias=-0.0000, Correlation=1.0000
+temperature_2m_mean: MAE=0.0622, RMSE=0.1565, Bias=0.0295, Correlation=0.9943
+relative_humidity_2m_mean: MAE=0.4570, RMSE=0.9229, Bias=0.1129, Correlation=0.9919
+wind_speed_10m_max: MAE=0.1516, RMSE=0.8399, Bias=0.0903, Correlation=0.9921
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 9/15: Machilipatnam
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0000, RMSE=0.0000, Bias=0.0000, Correlation=1.0000
+temperature_2m_mean: MAE=0.0749, RMSE=0.1804, Bias=0.0353, Correlation=0.9929
+relative_humidity_2m_mean: MAE=0.4153, RMSE=0.8124, Bias=0.0685, Correlation=0.9929
+wind_speed_10m_max: MAE=0.1806, RMSE=0.9605, Bias=0.1806, Correlation=0.9890
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 10/15: Guntur
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0016, RMSE=0.0127, Bias=-0.0016, Correlation=1.0000
+temperature_2m_mean: MAE=0.0631, RMSE=0.1471, Bias=0.0353, Correlation=0.9967
+relative_humidity_2m_mean: MAE=0.4220, RMSE=0.8572, Bias=0.0887, Correlation=0.9942
+wind_speed_10m_max: MAE=0.1548, RMSE=0.7603, Bias=0.0000, Correlation=0.9907
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 11/15: Ongole
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0145, RMSE=0.0813, Bias=0.0016, Correlation=1.0000
+temperature_2m_mean: MAE=0.0585, RMSE=0.1298, Bias=0.0519, Correlation=0.9978
+relative_humidity_2m_mean: MAE=0.4556, RMSE=1.3322, Bias=-0.0712, Correlation=0.9901
+wind_speed_10m_max: MAE=0.1823, RMSE=0.8880, Bias=-0.0726, Correlation=0.9794
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 12/15: Nellore
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0629, RMSE=0.3185, Bias=-0.0629, Correlation=0.9993
+temperature_2m_mean: MAE=0.0410, RMSE=0.0775, Bias=0.0223, Correlation=0.9992
+relative_humidity_2m_mean: MAE=0.4126, RMSE=0.9173, Bias=0.1546, Correlation=0.9961
+wind_speed_10m_max: MAE=0.2823, RMSE=1.6114, Bias=0.1081, Correlation=0.9367
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 13/15: Tirupati
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.1306, RMSE=0.6044, Bias=-0.0371, Correlation=0.9968
+temperature_2m_mean: MAE=0.0638, RMSE=0.1871, Bias=0.0587, Correlation=0.9944
+relative_humidity_2m_mean: MAE=0.5141, RMSE=1.4839, Bias=-0.2480, Correlation=0.9896
+wind_speed_10m_max: MAE=0.2694, RMSE=1.8529, Bias=0.1984, Correlation=0.7920
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 14/15: Kadapa
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.0613, RMSE=0.3877, Bias=-0.0613, Correlation=0.9945
+temperature_2m_mean: MAE=0.0957, RMSE=0.2746, Bias=0.0929, Correlation=0.9898
+relative_humidity_2m_mean: MAE=0.5188, RMSE=1.6110, Bias=-0.2366, Correlation=0.9905
+wind_speed_10m_max: MAE=0.1371, RMSE=0.6788, Bias=0.0855, Correlation=0.9680
+Location audit completed successfully.
+
+-------------------------------------------------------
+LOCATION 15/15: Anantapur
+-------------------------------------------------------
+Requesting recent weather data from Open-Meteo...
+
+========== RAW API DIAGNOSTICS ==========
+Requested past days: 92
+Raw hourly records: 2208
+First raw timestamp: 2026-08-29 00:00:00
+Last raw timestamp: 2026-11-28 23:00:00
+Unique calendar dates: 92
+=========================================
+
+
+========== HOURLY MISSING-DATA AUDIT ==========
+Missing hourly values by variable:
+temperature_2m          703
+relative_humidity_2m    703
+precipitation           703
+wind_speed_10m          703
+dtype: int64
+
+First 35 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-08-29              24                    24             24              24
+2026-08-30              24                    24             24              24
+2026-08-31              24                    24             24              24
+2026-09-01              24                    24             24              24
+2026-09-02              24                    24             24              24
+2026-09-03              24                    24             24              24
+2026-09-04              24                    24             24              24
+2026-09-05              24                    24             24              24
+2026-09-06              24                    24             24              24
+2026-09-07              24                    24             24              24
+2026-09-08              24                    24             24              24
+2026-09-09              24                    24             24              24
+2026-09-10              24                    24             24              24
+2026-09-11              24                    24             24              24
+2026-09-12              24                    24             24              24
+2026-09-13              24                    24             24              24
+2026-09-14              24                    24             24              24
+2026-09-15              24                    24             24              24
+2026-09-16              24                    24             24              24
+2026-09-17              24                    24             24              24
+2026-09-18              24                    24             24              24
+2026-09-19              24                    24             24              24
+2026-09-20              24                    24             24              24
+2026-09-21              24                    24             24              24
+2026-09-22              24                    24             24              24
+2026-09-23              24                    24             24              24
+2026-09-24              24                    24             24              24
+2026-09-25              24                    24             24              24
+2026-09-26              24                    24             24              24
+2026-09-27               7                     7              7               7
+2026-09-28               0                     0              0               0
+2026-09-29               0                     0              0               0
+2026-09-30               0                     0              0               0
+2026-10-01               0                     0              0               0
+2026-10-02               0                     0              0               0
+
+Last 10 days — missing values per variable:
+            temperature_2m  relative_humidity_2m  precipitation  wind_speed_10m
+time
+2026-11-19               0                     0              0               0
+2026-11-20               0                     0              0               0
+2026-11-21               0                     0              0               0
+2026-11-22               0                     0              0               0
+2026-11-23               0                     0              0               0
+2026-11-24               0                     0              0               0
+2026-11-25               0                     0              0               0
+2026-11-26               0                     0              0               0
+2026-11-27               0                     0              0               0
+2026-11-28               0                     0              0               0
+================================================
+
+Weather data successfully fetched and aggregated.
+Complete daily records: 62
+First complete date: 2026-09-28
+Last complete date: 2026-11-28
+Forecast complete days: 62
+Archive days: 92
+Common days: 62
+precipitation_sum: MAE=0.1387, RMSE=0.6977, Bias=0.1032, Correlation=0.9670
+temperature_2m_mean: MAE=0.1115, RMSE=0.3845, Bias=0.1072, Correlation=0.9774
+relative_humidity_2m_mean: MAE=0.6277, RMSE=2.5859, Bias=-0.4677, Correlation=0.9632
+wind_speed_10m_max: MAE=0.1887, RMSE=1.0572, Bias=-0.0565, Correlation=0.9519
+Location audit completed successfully.
+
+=================================================================
+15-LOCATION AUDIT SUMMARY
+=================================================================
+
+Locations successfully audited:
+15 / 15
+
+Common daily records:
+930
+
+OVERALL VARIABLE METRICS
+                 variable  valid_location_days  exact_match_percentage      mae     rmse      bias  correlation
+        precipitation_sum                  930               97.204301 0.033226 0.282595 -0.007204     0.999812
+      temperature_2m_mean                  930                4.193548 0.062796 0.177185  0.046039     0.994952
+relative_humidity_2m_mean                  930                4.086022 0.464382 1.315186 -0.060708     0.993001
+       wind_speed_10m_max                  930               95.268817 0.146667 0.916574  0.038065     0.986111
+
+LOCATION-LEVEL SUMMARY
+         location                  variable  valid_days          mae         rmse          bias  correlation
+        Amaravati         precipitation_sum          62 1.612903e-03 1.270001e-02 -1.612903e-03     1.000000
+        Amaravati       temperature_2m_mean          62 6.995968e-02 1.762810e-01  4.079301e-02     0.995341
+        Amaravati relative_humidity_2m_mean          62 3.958333e-01 5.632835e-01 -5.577957e-02     0.997449
+        Amaravati        wind_speed_10m_max          62 9.838710e-02 4.847680e-01  4.838710e-03     0.996396
+    Visakhapatnam         precipitation_sum          62 1.935484e-02 9.503819e-02 -1.935484e-02     0.999991
+    Visakhapatnam       temperature_2m_mean          62 5.940860e-02 1.621049e-01  5.161290e-02     0.995525
+    Visakhapatnam relative_humidity_2m_mean          62 4.919355e-01 1.578799e+00 -2.029570e-01     0.983282
+    Visakhapatnam        wind_speed_10m_max          62 1.048387e-01 5.389656e-01  1.129032e-02     0.996263
+          Kurnool         precipitation_sum          62 4.354839e-02 2.555828e-01 -4.354839e-02     0.971887
+          Kurnool       temperature_2m_mean          62 4.610215e-02 1.041236e-01  3.306452e-02     0.998167
+          Kurnool relative_humidity_2m_mean          62 5.961022e-01 1.789673e+00  2.889785e-02     0.980346
+          Kurnool        wind_speed_10m_max          62 1.112903e-01 6.305400e-01 -2.096774e-02     0.971854
+       Srikakulam         precipitation_sum          62 4.838710e-03 2.839809e-02 -4.838710e-03     0.999999
+       Srikakulam       temperature_2m_mean          62 5.309140e-02 1.136540e-01  3.091398e-02     0.997455
+       Srikakulam relative_humidity_2m_mean          62 3.897849e-01 8.179015e-01 -1.344086e-03     0.993801
+       Srikakulam        wind_speed_10m_max          62 9.677419e-02 6.760893e-01  7.419355e-02     0.993251
+     Vizianagaram         precipitation_sum          62 1.612903e-03 1.270001e-02  1.612903e-03     1.000000
+     Vizianagaram       temperature_2m_mean          62 5.013441e-02 1.029499e-01  4.354839e-02     0.998353
+     Vizianagaram relative_humidity_2m_mean          62 4.737903e-01 1.153475e+00  5.846774e-02     0.990348
+     Vizianagaram        wind_speed_10m_max          62 1.145161e-01 6.212630e-01 -1.048387e-01     0.992166
+         Kakinada         precipitation_sum          62 4.838710e-03 3.810004e-02  4.838710e-03     0.999996
+         Kakinada       temperature_2m_mean          62 4.388441e-02 8.653623e-02  3.918011e-02     0.997924
+         Kakinada relative_humidity_2m_mean          62 4.240591e-01 1.019948e+00 -1.014785e-01     0.990647
+         Kakinada        wind_speed_10m_max          62 3.548387e-02 1.909231e-01  3.548387e-02     0.999777
+Rajamahendravaram         precipitation_sum          62 1.290323e-02 1.016001e-01  1.290323e-02     0.999980
+Rajamahendravaram       temperature_2m_mean          62 4.879032e-02 1.095823e-01  1.841398e-02     0.996757
+Rajamahendravaram relative_humidity_2m_mean          62 3.709677e-01 7.390554e-01 -3.763441e-02     0.992324
+Rajamahendravaram        wind_speed_10m_max          62 9.193548e-02 4.430466e-01  3.709677e-02     0.997930
+            Eluru         precipitation_sum          62 3.402296e-17 1.006930e-16 -1.790682e-18     1.000000
+            Eluru       temperature_2m_mean          62 6.216398e-02 1.565217e-01  2.950269e-02     0.994260
+            Eluru relative_humidity_2m_mean          62 4.569892e-01 9.229380e-01  1.129032e-01     0.991870
+            Eluru        wind_speed_10m_max          62 1.516129e-01 8.399309e-01  9.032258e-02     0.992075
+    Machilipatnam         precipitation_sum          62 3.044160e-17 9.869893e-17  2.327887e-17     1.000000
+    Machilipatnam       temperature_2m_mean          62 7.486559e-02 1.803692e-01  3.534946e-02     0.992873
+    Machilipatnam relative_humidity_2m_mean          62 4.153226e-01 8.124397e-01  6.854839e-02     0.992944
+    Machilipatnam        wind_speed_10m_max          62 1.806452e-01 9.605106e-01  1.806452e-01     0.988964
+           Guntur         precipitation_sum          62 1.612903e-03 1.270001e-02 -1.612903e-03     1.000000
+           Guntur       temperature_2m_mean          62 6.310484e-02 1.471037e-01  3.528226e-02     0.996688
+           Guntur relative_humidity_2m_mean          62 4.220430e-01 8.572182e-01  8.870968e-02     0.994164
+           Guntur        wind_speed_10m_max          62 1.548387e-01 7.603055e-01  2.865092e-17     0.990724
+           Ongole         precipitation_sum          62 1.451613e-02 8.131976e-02  1.612903e-03     0.999977
+           Ongole       temperature_2m_mean          62 5.846774e-02 1.297938e-01  5.188172e-02     0.997779
+           Ongole relative_humidity_2m_mean          62 4.556452e-01 1.332241e+00 -7.123656e-02     0.990116
+           Ongole        wind_speed_10m_max          62 1.822581e-01 8.880025e-01 -7.258065e-02     0.979412
+          Nellore         precipitation_sum          62 6.290323e-02 3.185147e-01 -6.290323e-02     0.999282
+          Nellore       temperature_2m_mean          62 4.099462e-02 7.747557e-02  2.231183e-02     0.999214
+          Nellore relative_humidity_2m_mean          62 4.126344e-01 9.172774e-01  1.545699e-01     0.996098
+          Nellore        wind_speed_10m_max          62 2.822581e-01 1.611401e+00  1.080645e-01     0.936679
+         Tirupati         precipitation_sum          62 1.306452e-01 6.044192e-01 -3.709677e-02     0.996816
+         Tirupati       temperature_2m_mean          62 6.377688e-02 1.870701e-01  5.866935e-02     0.994365
+         Tirupati relative_humidity_2m_mean          62 5.141129e-01 1.483887e+00 -2.479839e-01     0.989648
+         Tirupati        wind_speed_10m_max          62 2.693548e-01 1.852853e+00  1.983871e-01     0.792010
+           Kadapa         precipitation_sum          62 6.129032e-02 3.877146e-01 -6.129032e-02     0.994538
+           Kadapa       temperature_2m_mean          62 9.569892e-02 2.745618e-01  9.287634e-02     0.989821
+           Kadapa relative_humidity_2m_mean          62 5.188172e-01 1.610999e+00 -2.365591e-01     0.990529
+           Kadapa        wind_speed_10m_max          62 1.370968e-01 6.788273e-01  8.548387e-02     0.968043
+        Anantapur         precipitation_sum          62 1.387097e-01 6.976920e-01  1.032258e-01     0.966994
+        Anantapur       temperature_2m_mean          62 1.114919e-01 3.844621e-01  1.071909e-01     0.977434
+        Anantapur relative_humidity_2m_mean          62 6.276882e-01 2.585869e+00 -4.677419e-01     0.963163
+        Anantapur        wind_speed_10m_max          62 1.887097e-01 1.057157e+00 -5.645161e-02     0.951937
+
+Reports saved:
+C:\25BCE7324\TerraWatch\ml\reports\compatibility_15_location_daily.csv
+C:\25BCE7324\TerraWatch\ml\reports\compatibility_15_location_summary.csv
+C:\25BCE7324\TerraWatch\ml\reports\compatibility_15_location_overall.csv
+
+========== AUDIT COMPLETE ==========

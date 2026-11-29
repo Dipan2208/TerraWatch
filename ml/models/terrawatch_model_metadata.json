@@ -1,0 +1,45 @@
+{
+    "project": "TerraWatch",
+    "model_name": "Calibrated Logistic Regression",
+    "model_type": "binary rainfall risk classifier",
+    "target": "target_heavy_rainfall",
+    "features": [
+        "rainfall_previous_day",
+        "rainfall_previous_3_days",
+        "rainfall_previous_7_days",
+        "rainfall_previous_14_days",
+        "rainfall_previous_30_days",
+        "rainfall_max_previous_7_days",
+        "rainy_days_previous_7_days",
+        "temperature_previous_day",
+        "temperature_previous_3_day_avg",
+        "temperature_change_previous_day",
+        "humidity_previous_day",
+        "humidity_previous_3_day_avg",
+        "humidity_change_previous_day",
+        "wind_previous_day",
+        "wind_max_previous_7_days",
+        "month",
+        "day_of_year"
+    ],
+    "number_of_features": 17,
+    "training_period": {
+        "start": "2015-02-01",
+        "end": "2021-12-31",
+        "records": 37890,
+        "positive_records": 134
+    },
+    "calibration_period": {
+        "start": "2022-01-01",
+        "end": "2023-12-31",
+        "records": 10950,
+        "positive_records": 24,
+        "method": "sigmoid"
+    },
+    "historical_evaluation_period": "2024-01-01 to 2025-12-31",
+    "label_definition": "Next-day precipitation >= 64.5 mm",
+    "location_count": 15,
+    "uses_location_as_feature": false,
+    "operational_alert_threshold": null,
+    "sklearn_version": "1.9.1"
+}

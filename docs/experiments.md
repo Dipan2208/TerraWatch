@@ -904,3 +904,288 @@ The experiments have shown that:
 The current model is an experimental foundation, not a validated operational warning system.
 
 **The objective of the next stage is not to manufacture better metrics. It is to determine whether TerraWatch can produce reliable, reproducible and scientifically defensible environmental risk information.**
+
+---
+
+## 22. Live Forecast API vs Archive API Compatibility — 15 Locations
+
+### 22.1 Objective
+
+This experiment evaluates the compatibility between two Open-Meteo weather data sources across the 15 selected Andhra Pradesh locations:
+
+- Forecast API: `https://api.open-meteo.com/v1/forecast`
+- Historical Weather Archive API: `https://archive-api.open-meteo.com/v1/archive`
+
+The objective is to determine whether daily weather features aggregated from the live Forecast API are numerically compatible with corresponding daily values from the Archive API.
+
+This is a data-source compatibility experiment, not an evaluation of weather forecast accuracy or rainfall-risk model performance.
+
+### 22.2 Experimental Configuration
+
+- Locations: 15
+- Requested audit period: 2026-08-29 to 2026-11-28
+- Requested duration: 92 calendar days
+- Forecast API hourly variables:
+  - `temperature_2m`
+  - `relative_humidity_2m`
+  - `precipitation`
+  - `wind_speed_10m`
+- Daily aggregation:
+  - `temperature_2m_mean`: hourly temperature mean
+  - `relative_humidity_2m_mean`: hourly humidity mean
+  - `precipitation_sum`: hourly precipitation sum
+  - `wind_speed_10m_max`: hourly wind-speed maximum
+- Timezone: `Asia/Kolkata`
+- Units: Celsius, percentage, millimetres, and km/h.
+
+The live Forecast API data was retrieved through the production `fetch_live_weather()` ingestion function. The Archive API supplied the corresponding daily reference values.
+
+### 22.3 Data Completeness Findings
+
+Although the Forecast API returned 2,208 hourly timestamps per location, the first part of the requested period contained unavailable hourly measurements.
+
+The missing-data pattern was consistent across all 15 locations:
+
+- 2026-08-29 to 2026-09-26: all 24 hourly measurements were missing for each variable on each day.
+- 2026-09-27: 17 of 24 hourly measurements were available; 7 were missing.
+- 2026-09-28 to 2026-11-28: all 24 hourly measurements were available for every variable.
+
+This resulted in 703 missing hourly values per variable out of 2,208 requested hourly records.
+
+The ingestion pipeline retained only complete daily records. It did not replace unavailable measurements with zero or interpolate missing observations.
+
+Consequently, the actual comparison period was:
+
+- First paired date: 2026-09-28
+- Last paired date: 2026-11-28
+- Complete paired days per location: 62
+- Successfully audited locations: 15
+- Total paired location-days: 930
+
+Therefore, this experiment represents a 62-day paired comparison within a requested 92-day audit window.
+
+### 22.4 Overall Compatibility Results
+
+The following metrics were calculated across all 930 paired location-days.
+
+| Variable | Exact Match (%) | MAE | RMSE | Bias | Correlation |
+|---|---:|---:|---:|---:|---:|
+| Precipitation (mm) | 97.2043 | 0.033226 | 0.282595 | -0.007204 | 0.999812 |
+| Temperature (°C) | 4.1935 | 0.062796 | 0.177185 | 0.046039 | 0.994952 |
+| Relative Humidity (percentage points) | 4.0860 | 0.464382 | 1.315186 | -0.060708 | 0.993001 |
+| Wind Speed (km/h) | 95.2688 | 0.146667 | 0.916574 | 0.038065 | 0.986111 |
+
+### 22.5 Location-Level Observations
+
+All 15 locations completed the audit successfully, with 62 paired daily records per location.
+
+The location-level results demonstrate that compatibility varies geographically.
+
+Notable observations include:
+
+- Precipitation agreement was particularly strong across most locations, although Anantapur and Tirupati showed comparatively larger errors.
+- Temperature correlations remained high across all locations, ranging from approximately 0.977 to 0.999.
+- Humidity differences were generally small in absolute terms, but location-level errors varied.
+- Wind-speed compatibility was less uniform. Tirupati had a correlation of approximately 0.792, while Nellore had approximately 0.937.
+- Anantapur showed comparatively larger errors across multiple variables.
+
+The complete location-level metrics are preserved in `compatibility_15_location_summary.csv`.
+
+### 22.6 Interpretation
+
+The results indicate strong numerical compatibility between the live Forecast API's hourly-to-daily aggregation and the Archive API's daily values for the observed paired period.
+
+Precipitation and wind speed showed high exact-match percentages. Temperature and relative humidity had much lower exact-match percentages despite high correlations and relatively small MAE values. This indicates that the values frequently differed numerically while retaining similar day-to-day patterns.
+
+The differences may reflect source processing, model updates, temporal aggregation, or other data-source characteristics. This experiment does not establish a definitive cause.
+
+The location-level results also show why pooled metrics should not be treated as proof of uniform compatibility across every geographic location.
+
+### 22.7 Limitations
+
+1. The actual paired comparison covered 62 days, not the full requested 92 days.
+2. The experiment covered only 15 approximate geographic sampling locations.
+3. The comparison period was relatively short and does not establish year-round compatibility.
+4. Archive API values are a reference data source, not independent ground-truth station observations.
+5. High correlation does not imply exact numerical agreement.
+6. Source compatibility does not establish forecast accuracy or rainfall-risk prediction skill.
+7. This experiment does not validate operational warnings or real-world hazard detection.
+
+### 22.8 Generated Reports
+
+The audit generated three CSV reports:
+
+- `ml/reports/compatibility_15_location_daily.csv`
+- `ml/reports/compatibility_15_location_summary.csv`
+- `ml/reports/compatibility_15_location_overall.csv`
+
+These preserve daily paired observations, location-level metrics, and pooled metrics respectively.
+
+### 22.9 Final Research Position
+
+The multi-location compatibility audit successfully validated the technical integration of the production live-weather ingestion pipeline with the selected Archive API reference data over 930 paired location-days.
+
+The findings support using the live ingestion pipeline as a technically compatible source of recent daily weather features for further TerraWatch development, subject to completeness checks and continued monitoring.
+
+This result is limited to source compatibility. It must not be interpreted as evidence that live forecasts are accurate, that the ML model has improved, or that TerraWatch is ready to issue operational weather warnings.
+
+---
+
+
+## 23. Multi-Location Live Weather Ingestion and Production ML Inference — 15 Locations
+
+### Objective
+
+Validate the complete TerraWatch live prediction pipeline across all 15 geographical sampling locations in Andhra Pradesh.
+
+The experiment integrates live weather ingestion, daily aggregation, feature engineering, production model loading, and next-day rainfall-risk inference.
+
+### Data Source
+
+- Weather provider: Open-Meteo Forecast API
+- Weather variables: precipitation, temperature, relative humidity, and wind speed
+- Timezone: Asia/Kolkata
+- Locations: 15 geographical sampling points
+- Prediction issue date: 2026-11-29
+- Live weather history requested: 32 days
+- Feature count: 17 per location
+
+### Pipeline
+
+For each location, the experiment performed:
+
+1. Retrieved recent hourly weather data from the Forecast API.
+2. Aggregated hourly observations into complete daily records.
+3. Generated the 17 model features using the existing live feature builder.
+4. Loaded the saved calibrated Logistic Regression production model.
+5. Generated a next-day heavy-rainfall risk score.
+
+The prediction target was next-day precipitation greater than or equal to 64.5 mm.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Total locations | 15 |
+| Successful predictions | 15 |
+| Failed predictions | 0 |
+| Successful inference rate | 100% |
+| Features per location | 17 |
+| Unique locations in report | 15 |
+
+### Location-Wise Experimental Risk Scores
+
+| Location | Risk Score |
+|---|---:|
+| Amaravati | 0.8820% |
+| Visakhapatnam | 1.3926% |
+| Kurnool | 0.4151% |
+| Srikakulam | 0.6582% |
+| Vizianagaram | 0.9190% |
+| Kakinada | 1.3258% |
+| Rajamahendravaram | 1.3113% |
+| Eluru | 1.1457% |
+| Machilipatnam | 1.4989% |
+| Guntur | 0.8791% |
+| Ongole | 1.0289% |
+| Nellore | 2.0268% |
+| Tirupati | 1.5316% |
+| Kadapa | 0.7928% |
+| Anantapur | 0.5223% |
+
+### Output and Validation
+
+The prediction results were saved to:
+
+`ml/reports/live_predictions_15_locations.csv`
+
+Automated CSV validation confirmed:
+
+- Exactly 15 records.
+- Exactly 15 unique locations.
+- All 15 predictions completed successfully.
+- No failed predictions.
+- Exactly 17 features recorded for every location.
+- No missing risk scores.
+
+### Interpretation and Limitations
+
+The experiment demonstrates successful technical integration of the live weather ingestion, feature engineering, and production inference components across all 15 sampling locations.
+
+The generated scores are experimental model outputs. They must not be interpreted as verified real-world probabilities, official weather forecasts, or operational rainfall warnings.
+
+Successful inference does not establish predictive accuracy. Further temporal evaluation, observed-outcome comparison, and calibration assessment are necessary before operational use.
+
+The locations represent geographical sampling points and do not establish district-wide weather conditions.
+
+---
+
+
+## 24. Live Weather to FastAPI Production Inference Integration
+
+### Objective
+
+Validate the integration between TerraWatch's live weather ingestion pipeline and its FastAPI prediction backend using actual weather data.
+
+### Test Configuration
+
+- Location: Amaravati
+- Coordinates: 16.5131, 80.5160
+- Issue date: 2026-11-29
+- Weather provider: Open-Meteo Forecast API
+- Complete daily weather records: 32
+- Model features: 17
+- API endpoint: POST /api/v1/rainfall/predict
+- Model: Calibrated Logistic Regression
+
+### Integration Workflow
+
+1. Retrieved recent hourly weather data from Open-Meteo.
+2. Aggregated hourly observations into complete daily records.
+3. Generated the 17 required model features using the live feature builder.
+4. Serialized the generated feature dictionary as a JSON request.
+5. Submitted the request to the FastAPI rainfall prediction endpoint.
+6. Executed production model inference through the backend.
+7. Validated the HTTP response and required response fields.
+
+### API Response
+
+| Field | Result |
+|---|---|
+| HTTP status | 200 |
+| Model | Calibrated Logistic Regression |
+| Prediction target | Next-day precipitation >= 64.5 mm |
+| Risk score | 0.0088202451 |
+| Risk score percentage | 0.882% |
+| Alert decision | None |
+
+### Validation Results
+
+| Component | Result |
+|---|---|
+| Live weather ingestion | SUCCESS |
+| Daily aggregation | SUCCESS |
+| Feature generation | SUCCESS |
+| Feature count validation | SUCCESS |
+| FastAPI HTTP request | SUCCESS |
+| Production inference through API | SUCCESS |
+| API response validation | SUCCESS |
+
+All six expected response fields were present:
+
+- model
+- prediction_target
+- risk_score
+- risk_score_percentage
+- alert_decision
+- message
+
+The API-generated risk score matched the direct Python inference result to the displayed precision.
+
+### Interpretation and Limitations
+
+This experiment validates the technical integration of live weather ingestion, feature engineering, HTTP communication, and production ML inference for one sampling location.
+
+It does not establish predictive accuracy, operational reliability across all locations through the API, or suitability for issuing public weather warnings.
+
+The returned score remains an experimental model output rather than a verified real-world probability or official warning. No operational alert threshold is configured.
