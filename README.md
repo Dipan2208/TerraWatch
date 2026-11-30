@@ -203,31 +203,87 @@ These challenges are treated as part of the research process rather than hidden 
 ```text
 TerraWatch/
 │
-├── frontend/                  # Planned geospatial dashboard
-│
-├── backend/                   # Planned API layer
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── rainfall.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   └── logging_config.py
+│   │   │
+│   │   ├── db/
+│   │   │   ├── base.py
+│   │   │   ├── crud.py
+│   │   │   ├── models.py
+│   │   │   └── session.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   └── rainfall.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── live_rainfall_service.py
+│   │   │   ├── location_service.py
+│   │   │   └── rainfall_service.py
+│   │   │
+│   │   └── main.py
+│   │
+│   ├── migrations/
+│   │   └── versions/
+│   │       └── dd1e6a4111bf_create_prediction_tables.py
+│   │
+│   └── tests/
+│       ├── test_live_rainfall_service.py
+│       ├── test_location_service.py
+│       ├── test_rainfall_api.py
+│       └── test_rainfall_validation.py
 │
 ├── ml/
 │   ├── data/
-│   │   ├── raw/               # Retrieved historical weather data
-│   │   ├── processed/         # Cleaned datasets
-│   │   └── features/          # Model-ready feature datasets
+│   │   ├── raw/
+│   │   ├── processed/
+│   │   └── external/
 │   │
-│   ├── src/
-│   │   ├── ingestion/         # Data acquisition
-│   │   ├── preprocessing/     # Data cleaning and validation
-│   │   ├── features/          # Feature engineering
-│   │   ├── targets/           # Target construction
-│   │   ├── models/            # Model training
-│   │   └── evaluation/        # Model and event evaluation
+│   ├── models/
+│   │   ├── terrawatch_rainfall_risk.joblib
+│   │   └── terrawatch_model_metadata.json
 │   │
-│   ├── notebooks/             # Exploratory analysis and experiments
-│   └── reports/               # Experiment outputs and findings
+│   ├── notebooks/
+│   │
+│   ├── reports/
+│   │
+│   └── src/
+│       ├── ingestion/
+│       │   ├── fetch_weather.py
+│       │   ├── fetch_multi_location.py
+│       │   ├── fetch_live_weather.py
+│       │   ├── compare_weather_sources.py
+│       │   └── audit_15_location_compatibility.py
+│       │
+│       ├── features/
+│       │   ├── build_features.py
+│       │   ├── build_advanced_features.py
+│       │   ├── build_multi_location_features.py
+│       │   ├── create_target.py
+│       │   └── live_feature_builder.py
+│       │
+│       └── models/
+│           ├── baseline_rainfall_models.py
+│           ├── advanced_rainfall_models.py
+│           ├── train_production_model.py
+│           ├── predict_rainfall_risk.py
+│           ├── compare_xgboost_logistic.py
+│           ├── analyze_probability_calibration.py
+│           ├── evaluate_final_holdout.py
+│           └── validate_production_model.py
 │
-├── docs/                      # Project documentation
+├── scripts/
 │
-├── scripts/                   # Utility scripts
-│
+├── .env.example
+├── .gitignore
+├── alembic.ini
+├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
