@@ -236,17 +236,34 @@ TerraWatch/
 
 # Project Progress
 
+
+# TerraWatch — Development Roadmap & Implementation Checklist
+
+**Project:** TerraWatch — Next-Day Heavy Rainfall Prediction and Geographical Risk Monitoring  
+**Repository:** https://github.com/Dipan2208/TerraWatch  
+**Last Updated:** 1 December 2026
+
+**Status Legend**
+- [x] Completed and implemented
+- [~] Partially completed / requires verification
+- [ ] Pending
+
+---
+
 ## 1. Project Setup
+
 - [x] Project structure and directory organization
 - [x] Python virtual environment setup
 - [x] Dependencies and configuration
 - [x] Git and project documentation setup
 - [x] Environment variable configuration
 - [x] `.env.example` template creation
-- [x] Separate production and development dependency files
+- [~] Separate production and development dependency files
 - [x] Dependency version pinning for reproducible setup
+- [~] Reproducible clean-environment installation verification
 
 ## 2. Weather Data Collection
+
 - [x] Historical weather data ingestion using Open-Meteo Archive API
 - [x] Collection of weather data for 15 geographical locations
 - [x] Historical dataset covering 2015–2025
@@ -261,6 +278,7 @@ TerraWatch/
 - [x] Validation of live weather data completeness
 
 ## 3. Feature Engineering
+
 - [x] Advanced historical feature engineering
 - [x] Rainfall lag and rolling-window features
 - [x] Temperature, humidity and wind features
@@ -270,11 +288,12 @@ TerraWatch/
 - [x] Live feature builder
 - [x] Consistent 17-feature schema between training and inference
 - [x] Live feature generation validation
-- [x] Complete leakage and target-horizon audit
+- [x] Leakage and target-horizon audit
 - [x] Feature schema consistency verification
 - [x] Input feature validation for production inference
 
 ## 4. Machine Learning Experiments
+
 - [x] Logistic Regression baseline
 - [x] Feature ablation experiments
 - [x] Climatology baseline benchmarking
@@ -287,23 +306,27 @@ TerraWatch/
 - [x] Alert-budget and threshold experiments
 - [x] Model comparison and research findings
 - [x] Production model selection and chronological holdout evaluation
-- [x] Consolidate model comparisons under identical evaluation splits
-- [x] Detailed false-positive and false-negative analysis
-- [x] Evaluation of event detection and geographical generalisation
+- [x] Consolidated model comparisons under identical evaluation splits
+- [x] False-positive and false-negative analysis
+- [x] Event detection and geographical generalisation evaluation
 - [x] Decision-threshold selection using validation data
 - [x] Model performance and error analysis documentation
 
 ## 5. Model Interpretability and Reliability
+
 - [x] Calibration experiments
 - [x] Calibrated production model
 - [x] Robustness and sensitivity experiments
 - [x] Document limitations and evaluation findings
 - [x] Feature importance analysis
-- [ ] Model explainability using SHAP or equivalent methods
-- [ ] Further probability calibration assessment
-- [ ] Document detailed model failure cases
+- [~] Model explainability using SHAP or an equivalent method
+- [~] Further probability calibration assessment
+- [~] Detailed model failure-case documentation
+- [ ] Final interpretability report
+- [ ] Document feature contributions and limitations for end users
 
 ## 6. Production ML Model
+
 - [x] Production Logistic Regression model training
 - [x] Probability calibration pipeline
 - [x] Model serialization using Joblib
@@ -317,6 +340,7 @@ TerraWatch/
 - [x] Prediction output validation
 
 ## 7. Live Prediction Pipeline
+
 - [x] Live weather fetching
 - [x] Daily weather aggregation
 - [x] Live feature generation
@@ -328,8 +352,10 @@ TerraWatch/
 - [x] Live prediction API integration
 - [x] Live prediction input and output validation
 - [x] Live weather service error handling
+- [x] Live prediction completeness validation
 
 ## 8. Weather Source Compatibility
+
 - [x] Forecast API vs Archive API comparison
 - [x] Timestamp compatibility investigation
 - [x] Daily precipitation comparison
@@ -342,6 +368,7 @@ TerraWatch/
 - [x] Weather source compatibility assessment
 
 ## 9. FastAPI Backend and API Development
+
 - [x] FastAPI application setup
 - [x] Health endpoint
 - [x] Single prediction endpoint
@@ -353,7 +380,7 @@ TerraWatch/
 - [x] Production model integration
 - [x] API endpoint registration verification
 - [x] OpenAPI schema verification
-- [x] Live weather-to-FastAPI integration test
+- [x] Live weather-to-FastAPI integration testing
 - [x] HTTP 200 prediction response validation
 - [x] 15-location live prediction through FastAPI
 - [x] Multi-location API response validation
@@ -362,8 +389,13 @@ TerraWatch/
 - [x] Consistent API response validation
 - [x] Batch request size limits
 - [x] API input validation and error responses
+- [x] Prediction history API
+- [x] Location-specific prediction history API
+- [x] Individual prediction-run retrieval API
+- [x] Pagination using limit and offset
 
 ## 10. Backend Hardening and Configuration
+
 - [x] Centralised application configuration
 - [x] Environment variable loading using Python dotenv
 - [x] `.env.example` template
@@ -377,29 +409,47 @@ TerraWatch/
 - [x] Generic internal server error responses
 - [x] FastAPI lifespan-based application startup and shutdown
 - [x] Dependency version pinning
-- [x] Separate development dependencies
 - [x] Backend automated test suite
 - [x] API, validation, location and live-service tests
 - [x] Git commit and remote repository synchronization
-- [x] Full backend test execution: 23 tests passed
+- [x] Full backend test execution — 28 tests passed
+- [~] Production security configuration audit
+- [~] Database transaction and failure-handling audit
+- [ ] Authentication and authorisation assessment
+- [ ] Rate limiting and abuse protection assessment
+- [ ] Request timeout and external API retry policy review
+- [ ] Structured logging and request correlation IDs
+- [ ] Production-safe startup and shutdown verification
+- [ ] Final backend hardening checklist sign-off
 
 ## 11. Database and Data Management
-- [ ] PostgreSQL setup and configuration
-- [ ] Database connection management
-- [ ] SQLAlchemy ORM integration
-- [ ] Database models and schema design
-- [ ] Database migrations using Alembic
-- [ ] Historical prediction storage
-- [ ] Live weather data storage
-- [ ] Prediction history retrieval
-- [ ] Location and prediction relationship management
-- [ ] Database schema and validation
-- [ ] Database CRUD operations
-- [ ] Database transaction and error handling
-- [ ] Database integration tests
-- [ ] API and database integration
+
+- [x] PostgreSQL setup and configuration
+- [x] Database connection management
+- [x] SQLAlchemy ORM integration
+- [x] Database models and schema design
+- [x] Database migrations using Alembic
+- [x] Historical prediction storage
+- [x] Prediction-run and prediction-record relationships
+- [x] Prediction history retrieval
+- [x] Location-based prediction history retrieval
+- [x] Individual prediction-run retrieval
+- [x] Database schema and validation
+- [x] Database CRUD operations
+- [x] API and database integration
+- [x] Database persistence verification
+- [x] Database-backed history API tests
+- [x] Database changes committed and pushed to GitHub
+- [~] Database transaction and rollback verification
+- [~] Database connection-pool configuration review
+- [ ] Live weather observation storage (if required by the final architecture)
+- [ ] Database indexing and query-performance assessment
+- [ ] Database backup and restoration strategy
+- [ ] Migration upgrade and rollback testing
+- [ ] Database retention and cleanup policy
 
 ## 12. Frontend Development
+
 - [ ] React and TypeScript frontend setup
 - [ ] Dashboard layout and UI development
 - [ ] FastAPI backend integration
@@ -412,8 +462,12 @@ TerraWatch/
 - [ ] Alert and notification interface
 - [ ] Loading, error and empty states
 - [ ] Responsive UI implementation
+- [ ] Frontend input validation
+- [ ] API request and response handling
+- [ ] Accessible UI and navigation
 
 ## 13. Application Integration and Testing
+
 - [ ] Integrate frontend, backend and ML pipeline
 - [ ] End-to-end live prediction testing
 - [ ] Multi-location application testing
@@ -421,40 +475,112 @@ TerraWatch/
 - [ ] Error handling and edge-case testing
 - [ ] Performance and reliability testing
 - [ ] Frontend and API response validation
-- [ ] Database persistence verification
+- [ ] Database persistence verification through the UI
+- [ ] Historical prediction retrieval through the UI
+- [ ] External weather API failure simulation
+- [ ] Concurrent request testing
 - [ ] Final regression testing
+- [ ] Cross-browser and responsive testing
+- [ ] End-to-end test documentation
 
 ## 14. Deployment and Release
+
 - [ ] Prepare reproducible deployment configuration
 - [ ] Configure production environment variables
 - [ ] Deploy FastAPI backend
 - [ ] Deploy frontend
 - [ ] Configure production database
 - [ ] Configure production logging
+- [ ] Configure HTTPS and secure headers
+- [ ] Configure production CORS policy
+- [ ] Add health checks and service monitoring
 - [ ] Add project documentation and usage instructions
 - [ ] Finalise README and project documentation
+- [ ] Document database setup and migrations
+- [ ] Document model training and inference workflow
 - [ ] Conduct final end-to-end testing
 - [ ] Publish the final project
+- [ ] Verify deployed application and API availability
+
+## 15. Additional Engineering and Production Readiness
+
+- [ ] Continuous Integration using GitHub Actions
+- [ ] Automated test execution on pull requests
+- [ ] Automated linting and formatting checks
+- [ ] Static type checking
+- [ ] Dependency vulnerability scanning
+- [ ] Secret and credential leak prevention
+- [ ] Model versioning and reproducibility
+- [ ] Dataset and experiment version documentation
+- [ ] Model metadata and training configuration tracking
+- [ ] Prediction traceability to model version
+- [ ] API performance benchmarking
+- [ ] Database query optimisation
+- [ ] Monitoring of prediction failures
+- [ ] Monitoring of live weather API failures
+- [ ] Model drift and data drift monitoring strategy
+- [ ] Operational troubleshooting documentation
 
 ---
 
-### Current Development Status
+# Current Development Status
 
-- **Data engineering:** Completed
-- **Feature engineering:** Completed
-- **ML experimentation:** Core experiments completed
-- **Model reliability:** Mostly completed; explainability review pending
-- **Production ML pipeline:** Completed
-- **Live prediction pipeline:** Completed
-- **FastAPI backend:** Core development completed
-- **Backend hardening:** Completed
-- **Database integration:** Upcoming
-- **Frontend development:** Planned
-- **Deployment:** Planned
+| Area | Current status |
+|---|---|
+| Project setup | Completed; minor reproducibility audit |
+| Data engineering | Completed |
+| Feature engineering | Completed |
+| ML experimentation | Core experiments completed |
+| Model reliability | Mostly completed; explainability review pending |
+| Production ML pipeline | Completed |
+| Live prediction pipeline | Completed |
+| FastAPI backend | Core development completed |
+| Backend hardening | Substantially implemented; final audit pending |
+| Database integration | Core implementation completed; further hardening pending |
+| Frontend development | Planned |
+| Application integration | Planned |
+| Deployment | Planned |
 
-**Last Updated:** 29 November 2026
+## Latest Verified Milestones — 1 December 2026
 
-*TerraWatch is an ongoing machine learning project. This checklist tracks completed implementation work and the remaining development roadmap.*
+- PostgreSQL database configured and connected.
+- SQLAlchemy ORM and Alembic migration infrastructure implemented.
+- Prediction-run and rainfall-prediction persistence implemented.
+- Prediction history, location history and individual run retrieval endpoints implemented.
+- Database-backed API functionality manually verified through Swagger.
+- Automated backend test suite: **28 passed**.
+- Git changes rebased and successfully pushed to `origin/main`.
+- Local branch and remote branch synchronised.
+
+## Immediate Next Development Phase
+
+**Phase 1 — Finish backend hardening**
+
+1. Audit the existing backend configuration and security implementation.
+2. Verify database transactions, rollback behaviour and connection handling.
+3. Review API exception handling and logging.
+4. Assess authentication and rate-limiting requirements.
+5. Verify production configuration and external API failure handling.
+6. Run the complete regression suite after changes.
+
+**Phase 2 — Database hardening**
+
+1. Review database indexes and query performance.
+2. Test migration upgrades and rollback procedures.
+3. Verify backup and restoration.
+4. Review prediction-history scalability.
+
+**Phase 3 — Frontend development**
+
+Build the dashboard only after the backend and database interfaces are stable.
+
+**Phase 4 — Integration and deployment**
+
+Integrate all components, test the complete application, and deploy TerraWatch.
+
+---
+
+*TerraWatch is an ongoing machine learning and software engineering project. This checklist distinguishes implemented functionality from tasks that still require verification, testing, or development. A completed implementation item does not automatically imply production-readiness.*
 
 
 ## 10. Running the ML Environment
