@@ -43,6 +43,11 @@ class Settings:
         os.getenv("MAX_BATCH_SIZE", "100")
     )
 
+    DATABASE_URL: str = os.getenv(
+    	"DATABASE_URL",
+    	"",
+    )
+
     CORS_ORIGINS: tuple = tuple(
         origin.strip()
         for origin in os.getenv(

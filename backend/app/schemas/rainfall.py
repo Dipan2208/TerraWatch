@@ -1,4 +1,7 @@
 
+from datetime import date, datetime
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -104,3 +107,72 @@ class LiveRainfallPredictionResponse(BaseModel):
     successful_predictions: int
     failed_predictions: int
     results: list[LiveRainfallLocationResult]
+
+
+# ==========================================
+# 6. DATABASE PREDICTION HISTORY RESPONSES
+# ==========================================
+
+class PredictionRecordResponse(BaseModel):
+    """Response schema for an individual stored prediction."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    run_id: int
+    record_number: int
+
+    location: str | None
+    latitude: float | None
+    longitude: float | None
+    issue_date: date | None
+
+    model: str | None
+    prediction_target: str | None
+
+    risk_score: float | None
+    risk_score_percentage: float | None
+
+    status: str
+    error: str | None
+
+    input_features: dict[str, Any] | None
+
+
+class PredictionRunResponse(BaseModel):
+    """Response schema for a prediction run and its records."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    run_type: str
+    status: str
+
+    total_predictions: int
+    successful_predictions: int
+    failed_predictions: int
+
+    created_at: datetime
+
+    predictions: list[PredictionRecordResponse]
+
+
+class PredictionHistoryResponse(BaseModel):
+    """Paginated response for prediction run history."""
+
+    total_runs: int
+    limit: int
+    offset: int
+
+    runs: list[PredictionRunResponse]
+
+
+class LocationPredictionHistoryResponse(BaseModel):
+    """Response schema for location-specific prediction history."""
+
+    location: str
+    total_records: int
+    limit: int
+    offset: int
+
+    predictions: list[PredictionRecordResponse]

@@ -13,3 +13,8 @@ xgboost==3.4.1
 joblib==1.6.0
 
 matplotlib==3.11.2
+
+# Database and migrations
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+alembic==1.20.1

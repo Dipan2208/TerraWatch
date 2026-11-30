@@ -1,0 +1,78 @@
+
+import sys
+from pathlib import Path
+from logging.config import fileConfig
+
+from sqlalchemy import engine_from_config, pool
+from alembic import context
+
+# Add the project root to Python's import path.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from backend.app.core.config import settings
+from backend.app.db.base import Base
+from backend.app.db import models
+
+
+config = context.config
+
+# Configure logging.
+if config.config_file_name is not None:
+    fileConfig(config.config_file_name)
+
+# Ensure the database URL is configured.
+if not settings.DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL is missing. Check your project .env file."
+    )
+
+# Escape percent signs for ConfigParser interpolation.
+config.set_main_option(
+    "sqlalchemy.url",
+    settings.DATABASE_URL.replace("%", "%%"),
+)
+
+# SQLAlchemy metadata for Alembic autogeneration.
+target_metadata = Base.metadata
+
+
+def run_migrations_offline() -> None:
+    """Run migrations without creating an Engine."""
+
+    url = config.get_main_option("sqlalchemy.url")
+
+    context.configure(
+        url=url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+    )
+
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online() -> None:
+    """Run migrations using a live database connection."""
+
+    connectable = engine_from_config(
+        config.get_section(config.config_ini_section, {}),
+        prefix="sqlalchemy.",
+        poolclass=pool.NullPool,
+    )
+
+    with connectable.connect() as connection:
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+        )
+
+        with context.begin_transaction():
+            context.run_migrations()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
