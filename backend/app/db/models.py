@@ -45,6 +45,10 @@ class PredictionRun(Base):
             "failed_predictions >= 0",
             name="ck_prediction_runs_failed_predictions",
         ),
+        CheckConstraint(
+            "total_predictions = successful_predictions + failed_predictions",
+            name="ck_prediction_runs_prediction_counts",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -101,6 +105,18 @@ class RainfallPrediction(Base):
             name="uq_rainfall_predictions_run_record",
         ),
         CheckConstraint(
+            "record_number >= 1",
+            name="ck_rainfall_predictions_record_number",
+        ),
+        CheckConstraint(
+            "latitude IS NULL OR (latitude >= -90 AND latitude <= 90)",
+            name="ck_rainfall_predictions_latitude",
+        ),
+        CheckConstraint(
+            "longitude IS NULL OR (longitude >= -180 AND longitude <= 180)",
+            name="ck_rainfall_predictions_longitude",
+        ),
+        CheckConstraint(
             "status IN ('SUCCESS', 'FAILED')",
             name="ck_rainfall_predictions_status",
         ),
@@ -108,6 +124,11 @@ class RainfallPrediction(Base):
             "risk_score IS NULL OR "
             "(risk_score >= 0 AND risk_score <= 1)",
             name="ck_rainfall_predictions_risk_score",
+        ),
+        CheckConstraint(
+            "risk_score_percentage IS NULL OR "
+            "(risk_score_percentage >= 0 AND risk_score_percentage <= 100)",
+            name="ck_rainfall_predictions_risk_score_percentage",
         ),
         Index(
             "ix_rainfall_predictions_location_issue_date",

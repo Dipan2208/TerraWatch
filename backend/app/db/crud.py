@@ -1,7 +1,5 @@
 
-from datetime import date
-
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from backend.app.db.models import PredictionRun, RainfallPrediction
@@ -18,24 +16,29 @@ def create_prediction_run(
 ) -> PredictionRun:
     """Create a prediction run and save its individual results."""
 
-    run = PredictionRun(
-        run_type=run_type,
-        status=status,
-        total_predictions=total_predictions,
-        successful_predictions=successful_predictions,
-        failed_predictions=failed_predictions,
-    )
-
-    for prediction in predictions:
-        run.predictions.append(
-            RainfallPrediction(**prediction)
+    try:
+        run = PredictionRun(
+            run_type=run_type,
+            status=status,
+            total_predictions=total_predictions,
+            successful_predictions=successful_predictions,
+            failed_predictions=failed_predictions,
         )
 
-    db.add(run)
-    db.commit()
-    db.refresh(run)
+        for prediction in predictions:
+            run.predictions.append(
+                RainfallPrediction(**prediction)
+            )
 
-    return run
+        db.add(run)
+        db.commit()
+        db.refresh(run)
+
+        return run
+
+    except Exception:
+        db.rollback()
+        raise
 
 
 def get_prediction_run(
@@ -81,7 +84,10 @@ def get_predictions_by_location(
 
     statement = (
         select(RainfallPrediction)
-        .where(RainfallPrediction.location.ilike(location))
+        .where(
+            func.lower(RainfallPrediction.location)
+            == location.strip().lower()
+        )
         .order_by(RainfallPrediction.issue_date.desc())
         .limit(limit)
         .offset(offset)
@@ -95,22 +101,23 @@ def get_prediction_history_count(
 ) -> int:
     """Return the total number of prediction runs."""
 
-    from sqlalchemy import func
-
     statement = select(func.count(PredictionRun.id))
 
     return db.scalar(statement) or 0
+
+
 def get_predictions_by_location_count(
     db: Session,
     location: str,
 ) -> int:
     """Return the total number of predictions for a location."""
 
-    from sqlalchemy import func
-
     statement = (
         select(func.count(RainfallPrediction.id))
-        .where(RainfallPrediction.location.ilike(location))
+        .where(
+            func.lower(RainfallPrediction.location)
+            == location.strip().lower()
+        )
     )
 
     return db.scalar(statement) or 0
