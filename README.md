@@ -293,15 +293,18 @@ TerraWatch/
 # Project Progress
 
 
-# TerraWatch — Development Roadmap & Implementation Checklist
 
-**Project:** TerraWatch — Next-Day Heavy Rainfall Prediction and Geographical Risk Monitoring  
-**Repository:** https://github.com/Dipan2208/TerraWatch  
-**Last Updated:** 1 December 2026
+# TerraWatch — Master Development Roadmap
 
-**Status Legend**
-- [x] Completed and implemented
-- [~] Partially completed / requires verification
+**Last Updated:** 2 December 2026
+**Repository:** [https://github.com/Dipan2208/TerraWatch](https://github.com/Dipan2208/TerraWatch)
+**Branch:** `main`
+**Latest Commit:** `ddf18f7` — `test: add API PostgreSQL integration coverage`
+
+**Status legend**
+
+- [x] Completed and verified
+- [\~] Partially completed / requires further verification
 - [ ] Pending
 
 ---
@@ -310,13 +313,13 @@ TerraWatch/
 
 - [x] Project structure and directory organization
 - [x] Python virtual environment setup
-- [x] Dependencies and configuration
 - [x] Git and project documentation setup
 - [x] Environment variable configuration
 - [x] `.env.example` template creation
-- [~] Separate production and development dependency files
+- [\~] Separate production and development dependency files
+- [x] Dependencies and configuration
 - [x] Dependency version pinning for reproducible setup
-- [~] Reproducible clean-environment installation verification
+- [\~] Reproducible clean-environment installation verification
 
 ## 2. Weather Data Collection
 
@@ -375,9 +378,9 @@ TerraWatch/
 - [x] Robustness and sensitivity experiments
 - [x] Document limitations and evaluation findings
 - [x] Feature importance analysis
-- [~] Model explainability using SHAP or an equivalent method
-- [~] Further probability calibration assessment
-- [~] Detailed model failure-case documentation
+- [\~] Model explainability using SHAP or an equivalent method
+- [\~] Further probability calibration assessment
+- [\~] Detailed model failure-case documentation
 - [ ] Final interpretability report
 - [ ] Document feature contributions and limitations for end users
 
@@ -402,7 +405,7 @@ TerraWatch/
 - [x] Live feature generation
 - [x] Production model integration
 - [x] Single-location live prediction testing
-- [x] 15-location live prediction testing
+- [\~] 15-location live prediction testing — automated multi-location service tests exist; final real-data verification pending
 - [x] Multi-location prediction report generation
 - [x] CSV output validation
 - [x] Live prediction API integration
@@ -438,7 +441,7 @@ TerraWatch/
 - [x] OpenAPI schema verification
 - [x] Live weather-to-FastAPI integration testing
 - [x] HTTP 200 prediction response validation
-- [x] 15-location live prediction through FastAPI
+- [\~] 15-location live prediction through FastAPI — final real-data verification pending
 - [x] Multi-location API response validation
 - [x] API error handling and failure testing
 - [x] Typed response schemas
@@ -468,14 +471,14 @@ TerraWatch/
 - [x] Backend automated test suite
 - [x] API, validation, location and live-service tests
 - [x] Git commit and remote repository synchronization
-- [x] Full backend test execution — 28 tests passed
-- [~] Production security configuration audit
-- [~] Database transaction and failure-handling audit
+- [x] Full backend regression suite — 37 tests passed
+- [\~] Production security configuration audit
+- [\~] Database transaction and failure-handling audit
 - [ ] Authentication and authorisation assessment
 - [ ] Rate limiting and abuse protection assessment
 - [ ] Request timeout and external API retry policy review
 - [ ] Structured logging and request correlation IDs
-- [ ] Production-safe startup and shutdown verification
+- [\~] Production-safe startup and shutdown verification
 - [ ] Final backend hardening checklist sign-off
 
 ## 11. Database and Data Management
@@ -496,9 +499,11 @@ TerraWatch/
 - [x] Database persistence verification
 - [x] Database-backed history API tests
 - [x] Database changes committed and pushed to GitHub
-- [~] Database transaction and rollback verification
-- [~] Database connection-pool configuration review
-- [ ] Live weather observation storage (if required by the final architecture)
+- [x] Database integration tests against PostgreSQL
+- [x] API-to-PostgreSQL persistence tests
+- [\~] Database transaction and rollback verification
+- [ ] Database connection-pool configuration review
+- [ ] Live weather observation storage (if required by final architecture)
 - [ ] Database indexing and query-performance assessment
 - [ ] Database backup and restoration strategy
 - [ ] Migration upgrade and rollback testing
@@ -527,13 +532,13 @@ TerraWatch/
 - [ ] Integrate frontend, backend and ML pipeline
 - [ ] End-to-end live prediction testing
 - [ ] Multi-location application testing
-- [ ] API and database integration testing
-- [ ] Error handling and edge-case testing
-- [ ] Performance and reliability testing
+- [x] API and database integration testing
 - [ ] Frontend and API response validation
+- [ ] Error handling and edge-case testing across the complete application
 - [ ] Database persistence verification through the UI
 - [ ] Historical prediction retrieval through the UI
-- [ ] External weather API failure simulation
+- [ ] Performance and reliability testing
+- [ ] External weather API failure simulation across the complete application
 - [ ] Concurrent request testing
 - [ ] Final regression testing
 - [ ] Cross-browser and responsive testing
@@ -581,58 +586,111 @@ TerraWatch/
 
 # Current Development Status
 
-| Area | Current status |
-|---|---|
-| Project setup | Completed; minor reproducibility audit |
-| Data engineering | Completed |
-| Feature engineering | Completed |
-| ML experimentation | Core experiments completed |
-| Model reliability | Mostly completed; explainability review pending |
-| Production ML pipeline | Completed |
-| Live prediction pipeline | Completed |
-| FastAPI backend | Core development completed |
-| Backend hardening | Substantially implemented; final audit pending |
-| Database integration | Core implementation completed; further hardening pending |
-| Frontend development | Planned |
-| Application integration | Planned |
-| Deployment | Planned |
+| Area                     | Updated status                                                          |
+| ------------------------ | ----------------------------------------------------------------------- |
+| Project setup            | Completed; minor reproducibility audit                                  |
+| Data engineering         | Completed                                                               |
+| Feature engineering      | Completed                                                               |
+| ML experimentation       | Core experiments completed                                              |
+| Model reliability        | Mostly completed; explainability review pending                         |
+| Production ML pipeline   | Completed                                                               |
+| Live prediction pipeline | Completed; final 15-location verification pending                       |
+| FastAPI backend          | Core development completed                                              |
+| Backend hardening        | Substantially implemented; final security and reliability audit pending |
+| Database integration     | Core implementation completed; hardening pending                        |
+| Frontend development     | Not started                                                             |
+| Application integration  | Not started                                                             |
+| Deployment               | Not started                                                             |
 
-## Latest Verified Milestones — 1 December 2026
+# Latest Verified Milestones — 2 December 2026
+
+### PostgreSQL and database integration
 
 - PostgreSQL database configured and connected.
 - SQLAlchemy ORM and Alembic migration infrastructure implemented.
 - Prediction-run and rainfall-prediction persistence implemented.
 - Prediction history, location history and individual run retrieval endpoints implemented.
 - Database-backed API functionality manually verified through Swagger.
-- Automated backend test suite: **28 passed**.
-- Git changes rebased and successfully pushed to `origin/main`.
-- Local branch and remote branch synchronised.
+- Five database integration tests passing.
+- Database rollback and constraint behaviour tested.
 
-## Immediate Next Development Phase
+### API-to-database integration
 
-**Phase 1 — Finish backend hardening**
+Five new tests added in `backend/tests/test_rainfall_api_integration.py`:
+
+1. Single prediction persistence.
+2. Batch prediction persistence.
+3. Live prediction persistence.
+4. Prediction history retrieval.
+5. Location-specific history retrieval.
+
+### Automated testing
+
+- Full test suite: **37 passed, 0 failed**.
+- Database integration tests: 5 passed.
+- API-to-PostgreSQL integration tests: 5 passed.
+- Live rainfall service tests: 4 passed.
+- Location service tests: 5 passed.
+- API tests: 13 passed.
+- Validation tests: 5 passed.
+
+One non-blocking Starlette deprecation warning remains.
+
+### GitHub synchronization
+
+- Commit: `ddf18f7`
+- Message: `test: add API PostgreSQL integration coverage`
+- Branch: `main`
+- Changes successfully pushed to `origin/main`.
+
+Commit: [https://github.com/Dipan2208/TerraWatch/commit/ddf18f7](https://github.com/Dipan2208/TerraWatch/commit/ddf18f7)
+
+---
+
+# Immediate Next Development Phase
+
+## Phase 1 — Finish backend hardening
 
 1. Audit the existing backend configuration and security implementation.
 2. Verify database transactions, rollback behaviour and connection handling.
 3. Review API exception handling and logging.
 4. Assess authentication and rate-limiting requirements.
-5. Verify production configuration and external API failure handling.
-6. Run the complete regression suite after changes.
+5. Review external API timeout, retry and failure policies.
+6. Verify production configuration and startup/shutdown behaviour.
+7. Run the complete regression suite after changes.
 
-**Phase 2 — Database hardening**
+## Phase 2 — Database hardening
 
 1. Review database indexes and query performance.
 2. Test migration upgrades and rollback procedures.
 3. Verify backup and restoration.
 4. Review prediction-history scalability.
+5. Review connection pooling and transaction boundaries.
 
-**Phase 3 — Frontend development**
+## Phase 3 — ML interpretability completion
 
-Build the dashboard only after the backend and database interfaces are stable.
+1. Complete SHAP or equivalent explainability assessment.
+2. Review probability calibration and reliability.
+3. Document representative failure cases.
+4. Prepare the final interpretability report.
 
-**Phase 4 — Integration and deployment**
+## Phase 4 — Frontend development
 
-Integrate all components, test the complete application, and deploy TerraWatch.
+Build the React and TypeScript dashboard after backend and database interfaces are stable.
+
+## Phase 5 — Application integration and deployment
+
+Integrate the frontend, backend, PostgreSQL and ML pipeline. Complete end-to-end testing, production configuration and deployment.
+
+---
+
+**Current milestone:** Backend and PostgreSQL integration testing completed.
+
+**Next immediate checkpoint:** Phase 1 — Backend hardening and security audit.
+
+**Important:** The 37 passing tests establish the current automated test baseline. They do not, by themselves, establish production security, load capacity or deployment readiness.
+
+
 
 ---
 
