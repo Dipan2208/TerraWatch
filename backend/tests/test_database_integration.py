@@ -2,7 +2,6 @@
 from datetime import date
 
 import pytest
-from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from backend.app.db.crud import (
@@ -65,6 +64,8 @@ def test_create_prediction_run_persists_records(db_session):
 
 
 def test_prediction_history_and_count(db_session):
+    existing_count = get_prediction_history_count(db_session)
+
     run = create_prediction_run(
         db=db_session,
         run_type="BATCH",
@@ -81,11 +82,16 @@ def test_prediction_history_and_count(db_session):
     history = get_prediction_history(db_session, limit=10, offset=0)
 
     assert any(item.id == run.id for item in history)
-    assert get_prediction_history_count(db_session) == 1
+    assert get_prediction_history_count(db_session) == existing_count + 1
 
 
 def test_location_history_is_case_insensitive(db_session):
-    create_prediction_run(
+    existing_location_count = get_predictions_by_location_count(
+        db_session,
+        " AMARAVATI ",
+    )
+
+    run = create_prediction_run(
         db=db_session,
         run_type="BATCH",
         status="COMPLETED",
@@ -103,16 +109,23 @@ def test_location_history_is_case_insensitive(db_session):
         location="amaravati",
     )
 
-    assert len(records) == 1
-    assert records[0].location == "Amaravati"
+    matching_records = [
+        record for record in records
+        if record.run_id == run.id
+    ]
+
+    assert len(matching_records) == 1
+    assert matching_records[0].location == "Amaravati"
 
     assert get_predictions_by_location_count(
         db_session,
         " AMARAVATI ",
-    ) == 1
+    ) == existing_location_count + 1
 
 
 def test_prediction_run_rejects_inconsistent_counts(db_session):
+    existing_count = db_session.query(PredictionRun).count()
+
     run = PredictionRun(
         run_type="SINGLE",
         status="COMPLETED",
@@ -128,12 +141,12 @@ def test_prediction_run_rejects_inconsistent_counts(db_session):
 
     db_session.rollback()
 
-    assert db_session.scalar(
-        select(PredictionRun)
-    ) is None
+    assert db_session.query(PredictionRun).count() == existing_count
 
 
 def test_prediction_rejects_invalid_risk_percentage(db_session):
+    existing_count = db_session.query(PredictionRun).count()
+
     run = PredictionRun(
         run_type="SINGLE",
         status="COMPLETED",
@@ -158,6 +171,4 @@ def test_prediction_rejects_invalid_risk_percentage(db_session):
 
     db_session.rollback()
 
-    assert db_session.scalar(
-        select(PredictionRun)
-    ) is None
+    assert db_session.query(PredictionRun).count() == existing_count
