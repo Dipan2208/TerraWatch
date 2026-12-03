@@ -12,6 +12,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -48,6 +49,10 @@ class PredictionRun(Base):
         CheckConstraint(
             "total_predictions = successful_predictions + failed_predictions",
             name="ck_prediction_runs_prediction_counts",
+        ),
+        Index(
+            "ix_prediction_runs_created_at",
+            text("created_at DESC"),
         ),
     )
 
@@ -134,6 +139,11 @@ class RainfallPrediction(Base):
             "ix_rainfall_predictions_location_issue_date",
             "location",
             "issue_date",
+        ),
+        Index(
+            "ix_rainfall_predictions_lower_location_issue_date",
+            func.lower(text("location")),
+            text("issue_date DESC"),
         ),
     )
 
