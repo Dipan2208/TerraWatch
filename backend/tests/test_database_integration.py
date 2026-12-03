@@ -172,3 +172,23 @@ def test_prediction_rejects_invalid_risk_percentage(db_session):
     db_session.rollback()
 
     assert db_session.query(PredictionRun).count() == existing_count
+
+def test_create_prediction_run_rolls_back_on_invalid_prediction(db_session):
+    existing_count = get_prediction_history_count(db_session)
+
+    invalid_prediction = get_valid_prediction()
+    invalid_prediction["risk_score_percentage"] = 120.0
+
+    with pytest.raises(IntegrityError):
+        create_prediction_run(
+            db=db_session,
+            run_type="SINGLE",
+            status="COMPLETED",
+            total_predictions=1,
+            successful_predictions=1,
+            failed_predictions=0,
+            predictions=[invalid_prediction],
+        )
+
+    assert get_prediction_history_count(db_session) == existing_count
+
