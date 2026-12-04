@@ -1120,7 +1120,6 @@ The locations represent geographical sampling points and do not establish distri
 
 ---
 
-
 ## 24. Live Weather to FastAPI Production Inference Integration
 
 ### Objective
@@ -1189,3 +1188,224 @@ This experiment validates the technical integration of live weather ingestion, f
 It does not establish predictive accuracy, operational reliability across all locations through the API, or suitability for issuing public weather warnings.
 
 The returned score remains an experimental model output rather than a verified real-world probability or official warning. No operational alert threshold is configured.
+
+---
+
+## 25. Historical Evaluation and Reliability Analysis of the Saved Production Model
+
+### Objective
+
+Evaluate the exact saved TerraWatch production model on the previously designated historical evaluation period, 2024-01-01 to 2025-12-31.
+
+Unlike the separate leave-one-location-out experiment, this evaluation loads the saved production artifact directly without retraining or modifying it.
+
+The analysis examines point-level and daily-level predictive performance, retrospective prevalence baselines, probability calibration, high-risk false positives, and alert-budget performance.
+
+### Evaluation Configuration
+
+| Parameter | Value |
+|---|---|
+| Model artifact | `ml/models/terrawatch_rainfall_risk.joblib` |
+| Model | Calibrated Logistic Regression |
+| Calibration method | Sigmoid |
+| Model features | 17 |
+| Training period | 2015-02-01 to 2021-12-31 |
+| Calibration period | 2022-01-01 to 2023-12-31 |
+| Evaluation period | 2024-01-01 to 2025-12-31 |
+| Evaluation locations | 15 |
+| Point-level records | 10,965 |
+| Daily evaluation records | 731 |
+| Point-level positive observations | 38 |
+| Positive event days | 18 |
+| Target | Next-day precipitation >= 64.5 mm |
+
+The saved model's feature order was verified against the evaluation dataset. No missing values were found in the 17 required features.
+
+The evaluation script generated predictions using the existing saved artifact. No model retraining or model-file modification was performed.
+
+### Point-Level Predictive Performance
+
+| Metric | Production Model | Retrospective Prevalence Baseline |
+|---|---:|---:|
+| Records | 10,965 | 10,965 |
+| Positive observations | 38 | 38 |
+| Prevalence | 0.3466% | 0.3466% |
+| Average precision | 0.009444 | 0.003466 |
+| ROC-AUC | 0.787138 | 0.500000 |
+| Brier score | 0.003608 | 0.003454 |
+| Mean predicted probability | 0.2542% | 0.3466% |
+
+The production model achieved substantially higher average precision and ROC-AUC than the constant-prevalence reference.
+
+However, its Brier score was slightly worse than the reference. Its mean predicted probability was also lower than the observed positive prevalence.
+
+These results indicate useful ranking information but do not establish reliable probability calibration.
+
+### Daily-Level Predictive Performance
+
+Daily predictions were evaluated by aggregating location-level risk scores into a daily maximum risk score and comparing them against the daily event indicator.
+
+| Metric | Production Model | Retrospective Prevalence Baseline |
+|---|---:|---:|
+| Records | 731 | 731 |
+| Positive event days | 18 | 18 |
+| Event prevalence | 2.4624% | 2.4624% |
+| Average precision | 0.071964 | 0.024624 |
+| ROC-AUC | 0.782531 | 0.500000 |
+| Brier score | 0.025851 | 0.024017 |
+| Mean predicted probability | 0.7828% | 2.4624% |
+
+The daily-level model also achieved better ranking metrics than the retrospective constant-prevalence reference.
+
+However, the daily Brier score was worse, and the average predicted daily risk was substantially below the observed event-day prevalence.
+
+The retrospective prevalence baselines use the observed evaluation-set prevalence and are reference comparisons, not deployable forecasting models.
+
+### Probability Calibration Analysis
+
+A five-bin quantile analysis was conducted using the saved production predictions.
+
+#### Point-Level Calibration
+
+| Quantile group | Records | Positive observations | Mean predicted probability | Observed event rate |
+|---|---:|---:|---:|---:|
+| 0 | 2,193 | 0 | 0.000111 | 0.000000 |
+| 1 | 2,193 | 1 | 0.000487 | 0.000456 |
+| 2 | 2,193 | 3 | 0.001193 | 0.001368 |
+| 3 | 2,193 | 13 | 0.002503 | 0.005928 |
+| 4 | 2,193 | 21 | 0.008418 | 0.009576 |
+
+Point-level expected calibration error (ECE): **0.00098001**.
+
+#### Daily-Level Calibration
+
+| Quantile group | Records | Event days | Mean predicted probability | Observed event rate |
+|---|---:|---:|---:|---:|
+| 0 | 147 | 0 | 0.000348 | 0.000000 |
+| 1 | 146 | 0 | 0.001379 | 0.000000 |
+| 2 | 146 | 2 | 0.003300 | 0.013699 |
+| 3 | 146 | 8 | 0.005762 | 0.054795 |
+| 4 | 146 | 8 | 0.028402 | 0.054795 |
+
+Daily-level expected calibration error (ECE): **0.01748678**.
+
+The upper daily prediction groups show observed event rates higher than their mean predicted probabilities.
+
+The calibration analysis is descriptive. ECE depends on the selected binning method, and the relatively small number of positive observations and event days limits the strength of calibration conclusions.
+
+### High-Risk False-Positive Investigation
+
+The 15 highest-risk point-level predictions were inspected.
+
+All 15 were negative for the next-day heavy-rainfall target.
+
+The highest predicted risks included:
+
+| Date | Location | Predicted risk |
+|---|---|---:|
+| 2025-10-30 | Ongole | 76.6974% |
+| 2024-09-02 | Eluru | 72.4287% |
+| 2025-10-30 | Nellore | 56.5395% |
+| 2025-10-04 | Srikakulam | 33.5128% |
+| 2024-09-02 | Machilipatnam | 24.2516% |
+
+The high-risk cases were associated with unusually large antecedent rainfall measurements.
+
+For example:
+
+- Ongole on 2025-10-30 had 164 mm of previous-day rainfall and 286 mm of rainfall over the previous seven days.
+- Eluru on 2024-09-02 had 260.4 mm of previous-day rainfall and 319 mm over the previous seven days.
+- Nellore on 2025-10-30 had 150.3 mm of previous-day rainfall and 303.3 mm over the previous seven days.
+
+A comparison of these 15 observations against the training-period feature ranges found that none exceeded the corresponding training maximum for any of the 17 features.
+
+However, several antecedent rainfall and wind measurements exceeded their respective training-period 99th percentiles.
+
+This suggests that the model assigned high risks under rare but in-range wet-weather conditions. These cases are false positives for the defined next-day target; they do not, by themselves, establish that the model is defective.
+
+### Ranking of Actual Positive Observations
+
+The evaluation set contained 38 positive point-level observations.
+
+The highest-ranked positive observation was Kakinada on 2024-08-31, with a predicted risk of 1.8847%.
+
+The distribution of predicted probabilities among positive observations was:
+
+| Statistic | Predicted risk |
+|---|---:|
+| Minimum | 0.0534% |
+| 25th percentile | 0.2472% |
+| Median | 0.3672% |
+| 75th percentile | 0.5078% |
+| 90th percentile | 0.8900% |
+| Maximum | 1.8847% |
+
+Only 3 of the 38 positive observations received a predicted risk of at least 1%.
+
+This indicates that the model frequently assigns low probabilities to observations that meet the target.
+
+### Point-Level Alert-Budget Analysis
+
+The highest-risk point-level observations were selected under retrospective alert budgets.
+
+| Alert budget | Alerts | True positives | False positives | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| 1% | 109 | 1 | 108 | 0.9174% | 2.6316% |
+| 2% | 219 | 3 | 216 | 1.3699% | 7.8947% |
+| 5% | 548 | 5 | 543 | 0.9124% | 13.1579% |
+| 10% | 1,096 | 9 | 1,087 | 0.8212% | 23.6842% |
+
+Even when selecting the highest-risk 10% of point-level observations, the model captured only 9 of 38 positive observations.
+
+The results demonstrate that improved ranking metrics do not automatically translate into an efficient point-level alert system.
+
+### Daily-Level Alert-Budget Analysis
+
+The same retrospective analysis was performed on daily maximum risk scores.
+
+| Alert budget | Alerts | Event days captured | Non-event days | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| 1% | 7 | 0 | 7 | 0.0000% | 0.0000% |
+| 2% | 14 | 2 | 12 | 14.2857% | 11.1111% |
+| 5% | 36 | 3 | 33 | 8.3333% | 16.6667% |
+| 10% | 73 | 3 | 70 | 4.1096% | 16.6667% |
+
+At a 2% daily alert budget, the model captured 2 of 18 event days.
+
+Increasing the budget to 5% or 10% captured only one additional event day.
+
+The results indicate limited event capture under the tested alert budgets.
+
+These are retrospective ranking analyses, not operational threshold selection experiments.
+
+### Overall Interpretation
+
+The evaluation of the exact saved production artifact establishes the following:
+
+1. The model provides ranking information above the retrospective constant-prevalence reference at both point and daily levels.
+2. The ROC-AUC values indicate discrimination above random ranking, although the small number of positive observations limits certainty.
+3. The Brier scores are worse than the retrospective prevalence references at both evaluation levels.
+4. Mean predicted probabilities are lower than observed prevalence.
+5. Several high-risk predictions are false positives associated with rare, high antecedent rainfall conditions.
+6. Point-level and daily-level alert-budget analyses reveal limited event capture and substantial false-alarm burdens.
+
+### Limitations
+
+- The evaluation contains only 38 positive point-level observations and 18 positive event days.
+- The retrospective prevalence baseline uses evaluation-set prevalence and is not a deployable baseline.
+- Five-bin ECE is sensitive to binning and should not be treated as definitive proof of calibration.
+- The high-risk false-positive investigation examines only the 15 highest-risk point predictions.
+- Alert-budget results are retrospective and must not be interpreted as a validated operational warning policy.
+- The evaluation does not establish performance for every possible location or future weather regime.
+- Daily maximum aggregation and point-level evaluation measure different prediction tasks and should not be conflated.
+- No operational alert threshold is configured.
+
+### Conclusion
+
+The saved TerraWatch production model demonstrates measurable ranking ability on the 2024–2025 historical evaluation period.
+
+However, its probability calibration, false-positive burden, and event capture remain insufficiently established for operational rainfall warnings.
+
+The model should therefore remain an experimental prediction component. Further validation on independent future observations, improved calibration assessment, and carefully designed event-level evaluation are necessary before operational deployment.
+
+No model retraining, production artifact modification, or operational alert-threshold configuration was performed during this evaluation.
