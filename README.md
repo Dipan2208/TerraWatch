@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Project-Research%20%26%20Development-blue" alt="Project Status"/>
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&amp;logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" alt="Machine Learning"/>
   <img src="https://img.shields.io/badge/Data-Pandas%20%7C%20NumPy-150458" alt="Data Stack"/>
   <img src="https://img.shields.io/badge/Status-Active%20Development-success" alt="Status"/>
@@ -296,15 +296,15 @@ TerraWatch/
 
 # TerraWatch — Master Development Roadmap
 
-**Last Updated:** 2 December 2026
+**Last Updated:** 5 December 2026
 **Repository:** [https://github.com/Dipan2208/TerraWatch](https://github.com/Dipan2208/TerraWatch)
 **Branch:** `main`
-**Latest Commit:** `ddf18f7` — `test: add API PostgreSQL integration coverage`
+**Latest Known Commit:** `2a3a091` — latest backend, ML analysis and documentation updates
 
 **Status legend**
 
 - [x] Completed and verified
-- [\~] Partially completed / requires further verification
+- [~] Partially completed / requires further verification
 - [ ] Pending
 
 ---
@@ -378,9 +378,10 @@ TerraWatch/
 - [x] Robustness and sensitivity experiments
 - [x] Document limitations and evaluation findings
 - [x] Feature importance analysis
-- [\~] Model explainability using SHAP or an equivalent method
-- [\~] Further probability calibration assessment
-- [\~] Detailed model failure-case documentation
+- [x] Production-model explainability analysis implementation
+- [x] Model coefficient and prediction-contribution report generation
+- [~] Further probability calibration assessment and interpretation
+- [~] Detailed review of production-model failure cases
 - [ ] Final interpretability report
 - [ ] Document feature contributions and limitations for end users
 
@@ -466,19 +467,19 @@ TerraWatch/
 - [x] Application logging configuration
 - [x] Global exception handling
 - [x] Generic internal server error responses
-- [x] FastAPI lifespan-based application startup and shutdown
+- [x] FastAPI lifespan-based application startup and shutdown implementation
 - [x] Dependency version pinning
 - [x] Backend automated test suite
 - [x] API, validation, location and live-service tests
 - [x] Git commit and remote repository synchronization
-- [x] Full backend regression suite — 37 tests passed
-- [\~] Production security configuration audit
-- [\~] Database transaction and failure-handling audit
+- [x] Full backend regression suite — 38 tests passed
+- [~] Production security configuration audit
+- [x] Database transaction and rollback behaviour tested
 - [ ] Authentication and authorisation assessment
 - [ ] Rate limiting and abuse protection assessment
 - [ ] Request timeout and external API retry policy review
 - [ ] Structured logging and request correlation IDs
-- [\~] Production-safe startup and shutdown verification
+- [~] Production-safe startup and shutdown verification
 - [ ] Final backend hardening checklist sign-off
 
 ## 11. Database and Data Management
@@ -502,10 +503,11 @@ TerraWatch/
 - [x] Database integration tests against PostgreSQL
 - [x] API-to-PostgreSQL persistence tests
 - [x] Database transaction and rollback verification
-- [ ] Database connection-pool configuration review
+- [~] Database connection-pool configuration review
 - [ ] Live weather observation storage (if required by final architecture)
-- [ ] Database indexing and query-performance assessment
-- [ ] Database backup and restoration strategy
+- [x] Database indexing implementation
+- [ ] Query-performance benchmarking under larger workloads
+- [x] Database backup and restoration procedure documented and tested
 - [ ] Migration upgrade and rollback testing
 - [ ] Database retention and cleanup policy
 
@@ -557,7 +559,7 @@ TerraWatch/
 - [ ] Add health checks and service monitoring
 - [ ] Add project documentation and usage instructions
 - [ ] Finalise README and project documentation
-- [ ] Document database setup and migrations
+- [x] Document database setup and backup/restore procedure
 - [ ] Document model training and inference workflow
 - [ ] Conduct final end-to-end testing
 - [ ] Publish the final project
@@ -586,116 +588,164 @@ TerraWatch/
 
 # Current Development Status
 
-| Area                     | Updated status                                                          |
-| ------------------------ | ----------------------------------------------------------------------- |
-| Project setup            | Completed; minor reproducibility audit                                  |
-| Data engineering         | Completed                                                               |
-| Feature engineering      | Completed                                                               |
-| ML experimentation       | Core experiments completed                                              |
-| Model reliability        | Mostly completed; explainability review pending                         |
-| Production ML pipeline   | Completed                                                               |
-| Live prediction pipeline | Completed; 15-location verification passed                             |
-| FastAPI backend          | Core development completed                                              |
-| Backend hardening        | Substantially implemented; final security and reliability audit pending |
-| Database integration     | Core implementation completed; hardening pending                        |
-| Frontend development     | Not started                                                             |
-| Application integration  | Not started                                                             |
-| Deployment               | Not started                                                             |
+| Area | Updated status |
+|---|---|
+| Project setup | Completed; clean-environment installation and tests verified |
+| Data engineering | Completed |
+| Feature engineering | Completed |
+| ML experimentation | Core experiments completed |
+| Model reliability | Calibration experiments completed; further interpretability review pending |
+| Production ML pipeline | Completed |
+| Live prediction pipeline | Completed; 15-location API verification passed |
+| FastAPI backend | Core development and regression tests completed |
+| Backend hardening | Substantially implemented; security and operational audit pending |
+| Database integration | Core implementation, indexing, persistence tests and backup/restore verification completed |
+| Frontend development | Not started |
+| Application integration | Not started |
+| Deployment | Not started |
 
-# Latest Verified Milestones — 2 December 2026
+# Latest Verified Milestones — 5 December 2026
 
-### PostgreSQL and database integration
+### Clean-environment verification
 
-- PostgreSQL database configured and connected.
-- SQLAlchemy ORM and Alembic migration infrastructure implemented.
-- Prediction-run and rainfall-prediction persistence implemented.
-- Prediction history, location history and individual run retrieval endpoints implemented.
-- Database-backed API functionality manually verified through Swagger.
-- Five database integration tests passing.
-- Database rollback and constraint behaviour tested.
-
-### API-to-database integration
-
-Five new tests added in `backend/tests/test_rainfall_api_integration.py`:
-
-1. Single prediction persistence.
-2. Batch prediction persistence.
-3. Live prediction persistence.
-4. Prediction history retrieval.
-5. Location-specific history retrieval.
+- Created a separate verification environment: `.venv_verify`.
+- Installed production dependencies using `requirements.txt`.
+- Installed development dependencies using `requirements-dev.txt`.
+- Verified the application test suite in the clean environment.
+- Disabled unused FastAPI native telemetry features to avoid a compatibility failure in the test environment. TerraWatch application logging remains configured separately.
 
 ### Automated testing
 
-- Full test suite: **37 passed, 0 failed**.
-- Database integration tests: 5 passed.
-- API-to-PostgreSQL integration tests: 5 passed.
-- Live rainfall service tests: 4 passed.
-- Location service tests: 5 passed.
-- API tests: 13 passed.
-- Validation tests: 5 passed.
+Full test suite: **38 passed, 0 failed**.
 
-One non-blocking Starlette deprecation warning remains.
+| Test group | Passed |
+|---|---:|
+| Database integration tests | 6 |
+| API-to-PostgreSQL integration tests | 5 |
+| Live rainfall service tests | 4 |
+| Location service tests | 5 |
+| API tests | 13 |
+| Rainfall validation tests | 5 |
+| **Total** | **38** |
+
+- PostgreSQL transaction rollback test passed.
+- API persistence tests passed.
+- Live prediction API test passed.
+- Clean-environment regression run completed in approximately 6.08 seconds.
+- Two non-blocking deprecation warnings remain:
+  - OpenTelemetry logs module deprecation.
+  - Starlette recommends `httpx2` instead of `httpx` for its TestClient integration.
+
+### Live prediction verification
+
+- Live prediction endpoint returned successful results for all 15 configured locations.
+- Multi-location response and persistence were verified.
+- Prediction history and pagination were tested.
+- Invalid input and missing-run responses were verified.
+
+### PostgreSQL and database hardening
+
+- PostgreSQL configured and connected.
+- SQLAlchemy ORM and Alembic migrations implemented.
+- Prediction-run and rainfall-prediction persistence implemented.
+- Database constraints and indexes added.
+- Database history retrieval and case-insensitive location lookup verified.
+- Backup and restore procedure documented in `docs/database-backup-restore.md`.
+- Backup restored into a separate test database.
+- Restored table counts and migration version verified.
+
+### Production ML analysis and explainability
+
+- Production-model error-analysis script implemented.
+- Production-model explainability script implemented.
+- Model coefficient and prediction-contribution reports generated.
+- Error-case, false-alarm and location-wise analysis reports generated.
+- Further interpretation and consolidation of findings into the final report remain pending.
 
 ### GitHub synchronization
 
-- Commit: `ddf18f7`
-- Message: `test: add API PostgreSQL integration coverage`
+- Latest known commit: `2a3a091`
 - Branch: `main`
-- Changes successfully pushed to `origin/main`.
-
-Commit: [https://github.com/Dipan2208/TerraWatch/commit/ddf18f7](https://github.com/Dipan2208/TerraWatch/commit/ddf18f7)
+- Repository: [https://github.com/Dipan2208/TerraWatch](https://github.com/Dipan2208/TerraWatch)
+- Local branch synchronized with `origin/main`.
+- Working tree verified clean after the push.
 
 ---
 
 # Immediate Next Development Phase
 
-## Phase 1 — Finish backend hardening
+## Phase 1 — Backend hardening and security review
 
-1. Audit the existing backend configuration and security implementation.
-2. Verify database transactions, rollback behaviour and connection handling.
-3. Review API exception handling and logging.
-4. Assess authentication and rate-limiting requirements.
-5. Review external API timeout, retry and failure policies.
-6. Verify production configuration and startup/shutdown behaviour.
-7. Run the complete regression suite after changes.
+1. Review the existing backend configuration and security implementation.
+2. Review database connection handling and connection-pool configuration.
+3. Review API exception handling and application logging.
+4. Assess authentication and authorisation requirements.
+5. Assess rate limiting and abuse protection requirements.
+6. Review external API timeout, retry and failure-handling policies.
+7. Verify production configuration and startup/shutdown behaviour.
+8. Review structured logging and request correlation requirements.
+9. Run the complete regression suite after any changes.
+10. Complete the backend hardening checklist before starting frontend development.
 
 ## Phase 2 — Database hardening
 
-1. Review database indexes and query performance.
-2. Test migration upgrades and rollback procedures.
-3. Verify backup and restoration.
-4. Review prediction-history scalability.
-5. Review connection pooling and transaction boundaries.
+1. Review database connection pooling and transaction boundaries.
+2. Test Alembic migration upgrades and rollback procedures.
+3. Review prediction-history scalability.
+4. Benchmark important database queries under larger workloads.
+5. Review database retention and cleanup requirements.
+6. Maintain the tested backup and restoration procedure.
 
 ## Phase 3 — ML interpretability completion
 
-1. Complete SHAP or equivalent explainability assessment.
-2. Review probability calibration and reliability.
-3. Document representative failure cases.
-4. Prepare the final interpretability report.
+1. Review the generated production-model explainability reports.
+2. Complete the SHAP or equivalent explainability assessment.
+3. Review probability calibration and reliability findings.
+4. Examine representative false-positive and false-negative cases.
+5. Document feature contributions and model limitations.
+6. Prepare the final interpretability report.
 
 ## Phase 4 — Frontend development
 
 Build the React and TypeScript dashboard after backend and database interfaces are stable.
 
+Planned frontend work:
+
+- Dashboard layout and navigation.
+- Location-wise rainfall-risk display.
+- Interactive geographical risk map.
+- Historical prediction visualisation.
+- Live prediction integration.
+- Prediction history interface.
+- Weather analytics and risk-score visualisation.
+- Loading, error and empty states.
+- Responsive and accessible UI.
+
 ## Phase 5 — Application integration and deployment
 
-Integrate the frontend, backend, PostgreSQL and ML pipeline. Complete end-to-end testing, production configuration and deployment.
+1. Integrate the frontend, backend, PostgreSQL and ML pipeline.
+2. Complete end-to-end application testing.
+3. Test multi-location prediction workflows.
+4. Verify frontend and API error handling.
+5. Perform performance and reliability testing.
+6. Finalise production configuration and environment variables.
+7. Complete deployment-readiness and security checks.
+8. Deploy the application and verify its availability.
 
 ---
 
-**Current milestone:** Backend and PostgreSQL integration testing completed.
+**Current milestone:** Core backend, PostgreSQL integration, clean-environment regression testing, database indexing, backup/restore verification and production-model analysis implemented.
 
-**Next immediate checkpoint:** Phase 1 — Backend hardening and security audit.
+**Next immediate checkpoint:** Complete the remaining backend hardening and security review before beginning frontend development.
 
-**Important:** The 37 passing tests establish the current automated test baseline. They do not, by themselves, establish production security, load capacity or deployment readiness.
-
-
+**Important:** The 38 passing tests establish the current automated test baseline. They do not, by themselves, establish production security, load capacity or deployment readiness. The two dependency deprecation warnings are documented and are not test failures.
 
 ---
 
-*TerraWatch is an ongoing machine learning and software engineering project. This checklist distinguishes implemented functionality from tasks that still require verification, testing, or development. A completed implementation item does not automatically imply production-readiness.*
+*TerraWatch is an ongoing machine learning and software engineering project. This roadmap distinguishes implemented functionality from tasks that still require verification, testing or development. A completed implementation item does not automatically imply production readiness.*
 
+
+---
 
 ## 10. Running the ML Environment
 
@@ -756,7 +806,7 @@ The goal is to build a reproducible and carefully evaluated environmental ML sys
 
 ## 13. Author
 
-**Dipanjana Ghosh**  
+**Dipanjana Ghosh**
 Computer Science Undergraduate | Machine Learning & Software Development
 
 - GitHub: [@Dipan2208](https://github.com/Dipan2208)
