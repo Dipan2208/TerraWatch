@@ -316,10 +316,10 @@ TerraWatch/
 - [x] Git and project documentation setup
 - [x] Environment variable configuration
 - [x] `.env.example` template creation
-- [\~] Separate production and development dependency files
+- [x] Separate production and development dependency files
 - [x] Dependencies and configuration
 - [x] Dependency version pinning for reproducible setup
-- [\~] Reproducible clean-environment installation verification
+- [x] Reproducible clean-environment installation verification
 
 ## 2. Weather Data Collection
 
@@ -405,7 +405,7 @@ TerraWatch/
 - [x] Live feature generation
 - [x] Production model integration
 - [x] Single-location live prediction testing
-- [\~] 15-location live prediction testing — automated multi-location service tests exist; final real-data verification pending
+- [x] 15-location live prediction testing
 - [x] Multi-location prediction report generation
 - [x] CSV output validation
 - [x] Live prediction API integration
@@ -441,7 +441,7 @@ TerraWatch/
 - [x] OpenAPI schema verification
 - [x] Live weather-to-FastAPI integration testing
 - [x] HTTP 200 prediction response validation
-- [\~] 15-location live prediction through FastAPI — final real-data verification pending
+- [x] 15-location live prediction through FastAPI
 - [x] Multi-location API response validation
 - [x] API error handling and failure testing
 - [x] Typed response schemas
@@ -501,7 +501,7 @@ TerraWatch/
 - [x] Database changes committed and pushed to GitHub
 - [x] Database integration tests against PostgreSQL
 - [x] API-to-PostgreSQL persistence tests
-- [\~] Database transaction and rollback verification
+- [x] Database transaction and rollback verification
 - [ ] Database connection-pool configuration review
 - [ ] Live weather observation storage (if required by final architecture)
 - [ ] Database indexing and query-performance assessment
@@ -594,7 +594,7 @@ TerraWatch/
 | ML experimentation       | Core experiments completed                                              |
 | Model reliability        | Mostly completed; explainability review pending                         |
 | Production ML pipeline   | Completed                                                               |
-| Live prediction pipeline | Completed; final 15-location verification pending                       |
+| Live prediction pipeline | Completed; 15-location verification passed                             |
 | FastAPI backend          | Core development completed                                              |
 | Backend hardening        | Substantially implemented; final security and reliability audit pending |
 | Database integration     | Core implementation completed; hardening pending                        |

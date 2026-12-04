@@ -99,8 +99,8 @@ def test_one_location_failure_does_not_stop_others(monkeypatch):
     assert result["results"][1]["status"] == "FAILED"
     assert result["results"][2]["status"] == "SUCCESS"
 
-    assert "Simulated weather API failure" in (
-        result["results"][1]["error"]
+    assert result["results"][1]["error"] == (
+        "Live prediction failed for this location. Please try again later."
     )
 
 
@@ -126,8 +126,8 @@ def test_all_locations_fail(monkeypatch):
     for location_result in result["results"]:
         assert location_result["status"] == "FAILED"
         assert location_result["risk_score"] is None
-        assert "Simulated weather service outage" in (
-            location_result["error"]
+        assert location_result["error"] == (
+            "Live prediction failed for this location. Please try again later."
         )
 
 

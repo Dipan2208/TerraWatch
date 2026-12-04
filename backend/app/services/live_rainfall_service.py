@@ -117,7 +117,7 @@ def generate_live_predictions():
                 prediction["risk_score_percentage"],
             )
 
-        except Exception as error:
+        except Exception:
 
             results.append({
                 "location": name,
@@ -132,7 +132,7 @@ def generate_live_predictions():
                 "risk_score_percentage": None,
                 "alert_decision": None,
                 "status": "FAILED",
-                "error": str(error),
+                "error": "Live prediction failed for this location. Please try again later.",
             })
 
             failed += 1

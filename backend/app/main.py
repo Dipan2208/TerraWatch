@@ -34,6 +34,11 @@ app = FastAPI(
     ),
     version=settings.API_VERSION,
     lifespan=lifespan,
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+    },
 )
 
 app.add_middleware(

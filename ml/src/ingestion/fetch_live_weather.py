@@ -1,3 +1,4 @@
+import json
 
 import requests
 import pandas as pd
@@ -5,6 +6,7 @@ import numpy as np
 
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 2 MB
 
 TIMEZONE = "Asia/Kolkata"
 
@@ -67,11 +69,50 @@ def fetch_live_weather(
         API_URL,
         params=params,
         timeout=timeout,
+        stream=True,
     )
 
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
 
-    payload = response.json()
+        # Reject oversized responses using the declared size, if available.
+        content_length = response.headers.get("Content-Length")
+
+        if content_length is not None:
+            try:
+                declared_size = int(content_length)
+            except ValueError:
+                raise ValueError("Invalid response Content-Length header.")
+
+            if declared_size < 0:
+                raise ValueError("Invalid response Content-Length header.")
+
+            if declared_size > MAX_RESPONSE_BYTES:
+                raise ValueError(
+                    "Weather API response exceeds the 2 MB limit."
+                )
+
+        # Read incrementally so the limit is enforced even when
+        # Content-Length is missing or inaccurate.
+        response_chunks = []
+        total_bytes = 0
+
+        for chunk in response.iter_content(chunk_size=64 * 1024):
+            if not chunk:
+                continue
+
+            total_bytes += len(chunk)
+
+            if total_bytes > MAX_RESPONSE_BYTES:
+                raise ValueError(
+                    "Weather API response exceeds the 2 MB limit."
+                )
+
+            response_chunks.append(chunk)
+
+        payload = json.loads(b"".join(response_chunks))
+    finally:
+        response.close()
 
     if payload.get("error"):
         raise RuntimeError(
